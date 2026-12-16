@@ -1,82 +1,50 @@
-# Jaijitesh Suryaprakash — Systems & Robotics Portfolio
+# Jaijitesh Suryaprakash — Portfolio
 
-[![Portfolio](https://img.shields.io/badge/Live%20Site-berrf35.github.io%2FPortfolio-e5a93c?style=flat-square)](https://berrf35.github.io/Portfolio/)
-[![GitHub](https://img.shields.io/badge/GitHub-BerrF35-181717?style=flat-square&logo=github)](https://github.com/BerrF35)
+[![Live Site](https://img.shields.io/badge/Live%20Site-berrf35.github.io%2FPortfolio-0d7480?style=flat-square)](https://berrf35.github.io/Portfolio/)
+[![GitHub](https://img.shields.io/badge/GitHub-BerrF35-1f3038?style=flat-square&logo=github)](https://github.com/BerrF35)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Jaijitesh%20Suryaprakash-0A66C2?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/jaijitesh/)
 
-> Personal portfolio repository of **Jaijitesh Suryaprakash (Berry)** — systems and robotics engineer exploring autonomous machines, computational aerodynamics, and local intelligence from first principles.
+> Personal portfolio of **Jaijitesh Suryaprakash (Berry)** — Frontend Developer Intern at Vaarta and Information Technology undergraduate at VIT Vellore (2025–2029).
 
 <p align="center">
-  <img src="Screenshot 2026-11-02 160502.png" alt="Jaijitesh Suryaprakash Portfolio Preview" width="100%">
+  <img src="assets/images/portfolio-preview.jpg" alt="Jaijitesh Suryaprakash Portfolio Preview" width="100%">
 </p>
 
 ---
 
-## 👋 About Me
+## About Me
 
-Hey! I'm Jaijitesh, an undergraduate student studying **Information Technology at Vellore Institute of Technology (VIT Vellore)**. I go by **Berry** across GitHub and developer communities.
+I'm Jaijitesh, a fourth-semester B.Tech Information Technology student at **Vellore Institute of Technology (VIT), Vellore** (2025 intake, expected graduation 2029), and currently a **Frontend Developer Intern at Vaarta**.
 
-I like building at the intersection of hardware, mathematics, and software. My engineering focus is driven by first-principles thinking: understanding physical systems, control theory, and operating system mechanics from the ground up rather than leaning on black-box abstractions.
+I build across the boundary between software interfaces, physical hardware, mathematical computation, and local-first systems. I prefer understanding how systems behave internally—from modular microcontroller firmware and numerical fluid solvers to responsive product UI and private Android apps—rather than treating everything underneath as a black box.
 
-Whether I'm tuning 200Hz closed-loop PID velocity controllers on an ESP32 robot, solving fluid flow approximations in WebGL with the Lattice Boltzmann Method, or orchestrating local AI agent runtimes in Python, I care about clean architecture, deterministic execution, and tangible real-world results.
-
----
-
-## 🛠️ What I Focus On
-
-- **Autonomous Robotics & Embedded Systems**: Hardware integration with microcontrollers (ESP32, Raspberry Pi), FreeRTOS task scheduling, optical quadrature encoder feedback, S-curve trajectory profiling, and 6-DOF IMU sensor fusion.
-- **Computational Aerodynamics & CFD**: Authoring real-time numerical solvers (Lattice Boltzmann Method D2Q9 & D3Q19) with Three.js / WebGL to simulate fluid streamlines and estimate aerodynamic lift and drag over airfoils.
-- **Local-First AI & Systems Engineering**: Architecting Python runtimes that interface LLM reasoning directly with operating system primitives, persistent local vector memory, and terminal sandboxes—offline with zero data leakage.
-- **Telemetry & Systems Dashboards**: Engineering real-time desktop monitoring dashboards with Electron, TypeScript, React, and native OS APIs to inspect hardware sensors and process metrics.
+Currently exploring opportunities for **Summer 2027 software engineering internships**, frontend and product engineering internships, software collaborations, embedded robotics projects, and hardware-oriented hackathons.
 
 ---
 
-## 🚀 Featured Projects
+## Experience
 
-Here are a few selected projects I've built and actively develop:
-
-### 🌪️ [WindSim](https://github.com/BerrF35/Windsim)
-**Browser-Native Computational Fluid Dynamics & Aerodynamics Sandbox**  
-A client-side aerodynamic sandbox built with JavaScript and Three.js. Combines reduced-order flight physics with an interactive Lattice Boltzmann Method (LBM D2Q9 & D3Q19) solver, real-time 3D vector field streamlines, and live aerodynamic lift/drag estimation over airfoils (like NACA 0012).
-- **Stack:** JavaScript, Three.js, WebGL, LBM CFD, Numerical Aerodynamics
-
-### 🤖 [AutoBot](https://github.com/BerrF35/AutoBot)
-**Autonomous Tracked Robotics Platform**  
-An autonomous tracked ground robot powered by an ESP32 microcontroller running FreeRTOS. Features dual optical quadrature encoders (1024 CPR), 200Hz closed-loop PID velocity regulation with anti-windup, S-curve motion profiling, 6-DOF IMU attitude fusion, and a live web telemetry HUD.
-- **Stack:** C++, ESP32-WROOM-32, FreeRTOS, PID Control, Optical Encoders, WebSockets
-
-### 🍓 [Berry](https://github.com/BerrF35/Berry)
-**Local-First Desktop AI Agent Runtime**  
-An autonomous desktop assistant built in Python and FastAPI that connects language model reasoning directly to local operating system execution. Implements terminal execution sandboxing, file tree manipulation, persistent local vector codices, and low-latency neural voice synthesis.
-- **Stack:** Python, FastAPI, Local Memory Embeddings, Tool Calling, Voice Synthesis
-
-### 📈 [Performance-Monitor](https://github.com/BerrF35/Performance-Monitor)
-**Real-Time Windows Hardware Telemetry Dashboard**  
-A desktop hardware telemetry dashboard built with Electron, React, and TypeScript. Polls Windows WMI and low-level system APIs at 1000ms intervals to stream metrics for CPU, GPU, RAM, disk throughput, thermals, and active processes with industrial telemetry graphs.
-- **Stack:** TypeScript, Electron, React, Tailwind CSS, Windows System APIs
-
-### 🌾 FarmAssist AI
-**Edge AI & IoT Diagnostics Platform — 3rd Place Overall at ImpactX 3.0 Hackathon**  
-Engineered the edge inference and backend communication layer on Raspberry Pi hardware, coordinating real-time WebSocket telemetry and edge diagnostic models for agricultural monitoring.
+### Vaarta — Frontend Developer Intern (`2026 – Present`)
+Contributing to frontend product development across `vaarta-landing` and `vaarta-webapp` via feature branches, commits, and pull-request workflows:
+- **Landing (`vaarta-landing`)**: Substantial landing-page redesign and visual refinement, interactive pointer-driven product previews, navigation and light-theme interactions, API-backed waitlist workflows, scrolling/carousel tuning, and preview performance improvements.
+- **Web App (`vaarta-webapp`)**: Interactive concept interfaces for financial dossiers, evidence exploration and Know More depth-toggle interactions, heatmap visualization patterns, and feed filtering refinements.
 
 ---
 
-## 📂 About This Portfolio
+## Selected Projects
 
-This repository hosts the source code for my personal portfolio: **[berrf35.github.io/Portfolio](https://berrf35.github.io/Portfolio/)**.
-
-- **Built with:** Clean, semantic HTML5, modern vanilla CSS design tokens, and modular JavaScript (no heavy JavaScript frameworks, instant sub-second page loads).
-- **Interactive 3D Credential:** A custom Three.js lanyard simulation on `personal.html` with spring kinematics, Verlet curve integration, and pointer drag physics.
-- **Page Overview:**
-  - `index.html`: Hero statement, featured project showcase with live canvas previews, engineering background, and timeline.
-  - `personal.html`: Research archive, 3D physics badge, foundational literature (Wiener, Feynman, Murakami), and hardware photos.
-  - `contact.html`: Direct transmission portal, technical FAQ, and verified communication channels.
+- **[AutoBot](https://github.com/BerrF35/AutoBot)** — ESP32-WROOM-32 tracked autonomous robotics platform engineered around a twelve-layer C++ / FreeRTOS firmware architecture, optical quadrature encoders, QMI8658 6-axis IMU, INA219 power telemetry, closed-loop PID & trajectory profiling, autonomous waypoint navigation, and a WebSocket browser HUD.
+- **[WindSim](https://github.com/BerrF35/Windsim)** — Browser-native aerodynamics sandbox and CFD laboratory combining reduced-order 3D flight physics with voxelised geometry, boundary conditions, and a CPU-reference D3Q19 Lattice Boltzmann solver (WebGPU currently used for visualization and capability routing).
+- **[Atlas](https://github.com/BerrF35/Atlas)** — Native Android application (Kotlin, Jetpack Compose, Room/SQLite, Coroutines/Flow, foreground services, MapLibre) for passive movement recording, adaptive sampling, transport classification, journey reconstruction, and GPX/GeoJSON/CSV export.
+- **[3D Room in Your Browser](https://github.com/BerrF35/3d-room-in-your-browser)** ([Live Demo](https://berrf35.github.io/3d-room-in-your-browser/)) — Interactive first-person WebGL engineering workstation and simulated JAIJITESH.OS desktop featuring an **88.8% reduction in 3D asset file size** (Draco + texture optimization) and a **37-check Playwright verification suite**.
+- **FarmAssist AI** — **Third Place Overall at ImpactX 3.0 Hackathon (2026)**. Owned backend communication architecture, WebSocket telemetry, and Raspberry Pi edge image diagnostics.
+- **[Berry](https://github.com/BerrF35/Berry)** — Local-first Python & FastAPI desktop AI agent runtime connecting language models (local or external when configured) to OS execution, browser automation relay, modular skills, persistent local memory, and voice pipelines.
+- **[Performance Monitor](https://github.com/BerrF35/Performance-Monitor)** — Windows hardware telemetry desktop dashboard built with Electron, React, TypeScript, Tailwind CSS, Zustand, Recharts, and WMI/CIM interfaces (with transparent fallback estimates where sensors are unavailable).
+- **SpeakSafe** — AI-generated speech detection combining acoustic feature extraction, ML classification, and spectrogram visualization.
 
 ---
 
-## 📬 Connect & Collaborate
-
-I'm always open to discussing autonomous systems, robotics, simulation, and software engineering opportunities.
+## Connect
 
 - **Portfolio**: [https://berrf35.github.io/Portfolio/](https://berrf35.github.io/Portfolio/)
 - **GitHub**: [@BerrF35](https://github.com/BerrF35)

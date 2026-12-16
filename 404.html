@@ -3,54 +3,59 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>404 — Page Not Found &middot; Jaijitesh Suryaprakash</title>
-  <meta name="description" content="The requested page could not be found.">
+  <title>404 Page Not Found &middot; Jaijitesh Suryaprakash</title>
+  <meta name="description" content="The requested page could not be found on Jaijitesh Suryaprakash's portfolio.">
   <meta name="author" content="Jaijitesh Suryaprakash">
-  <meta name="theme-color" content="#090a0c">
-  
-  <!-- Favicons -->
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#f7f9fa">
 
-  <!-- Typography Stack: Foundry-grade European Grotesque, Editorial Serif & Mechanical Mono -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Instrument+Serif:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@300;400;500&family=Stack+Sans+Text:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <!-- Design System Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=5.0.0">
+  <link rel="stylesheet" href="style.css?v=6.0.0">
 </head>
-<body style="display: flex; flex-direction: column; min-height: 100vh; justify-content: center; align-items: center; padding: 2rem; text-align: center;">
-
-  <div style="max-width: 520px; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 3rem 2rem;">
-    <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em;">
-      Error 404 &middot; Route Not Found
-    </div>
-    
-    <h1 style="font-size: var(--font-h1); font-weight: 800; color: var(--ink); letter-spacing: -0.025em; margin-bottom: 1rem;">
-      Endpoint Not Found
-    </h1>
-    
-    <p style="color: var(--ink-secondary); font-size: 0.95rem; line-height: 1.6; margin-bottom: 2rem;">
-      The requested route does not exist or has been restructured. You can return to the main portfolio or navigate to the sections below.
-    </p>
-
-    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-      <a href="index.html" class="btn btn-primary" style="justify-content: center; width: 100%;">
-        <span>Return to Portfolio</span>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-          <polyline points="12 5 19 12 12 19"></polyline>
-        </svg>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-mark" aria-label="Jaijitesh Suryaprakash home">
+        <img src="favicon.svg" alt="" width="24" height="24" class="brand-mark-tile">
+        <span>Jaijitesh Suryaprakash</span>
       </a>
-      <div style="display: flex; justify-content: center; gap: 1.5rem; margin-top: 1rem; font-size: 0.85rem;">
-        <a href="index.html#work" style="color: var(--ink-muted);">Work</a>
-        <a href="personal.html" style="color: var(--ink-muted);">Archive</a>
-        <a href="contact.html" style="color: var(--ink-muted);">Contact</a>
+    </div>
+  </header>
+
+  <main class="not-found-wrap">
+    <div class="container">
+      <div class="not-found-card">
+        <span class="not-found-code">404</span>
+        <h1 class="hero-title">Page not found</h1>
+        <p class="section-summary">
+          That route does not exist or has moved during the portfolio rebuild. Return to the main index or jump straight to the archive or contact page.
+        </p>
+        <div class="hero-actions">
+          <a href="index.html" class="btn btn-primary">Return to portfolio</a>
+          <a href="personal.html" class="text-link">Personal archive</a>
+          <a href="contact.html" class="text-link">Contact</a>
+        </div>
       </div>
     </div>
-  </div>
+  </main>
 
+  <footer class="site-footer">
+    <div class="container footer-line">
+      <span>Jaijitesh Suryaprakash &middot; VIT Vellore</span>
+      <ul class="footer-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="personal.html">Archive</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <span class="footer-right">&copy; 2026</span>
+    </div>
+  </footer>
 </body>
 </html>
