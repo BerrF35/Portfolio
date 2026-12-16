@@ -192,6 +192,25 @@ def test_zero_visible_slashes_and_photo_placement():
     print("  [OK] Clean typography and accurate media placement verified.")
 
 
+def test_zero_duplicate_images():
+    print("\n--> Checking that no photo or plate is repeated across pages or sections...")
+    seen = {}
+    for page in PAGES:
+        path = os.path.join(ROOT_DIR, page)
+        with open(path, 'r', encoding='utf-8') as f:
+            content = f.read()
+        parser = LinkExtractor()
+        parser.feed(content)
+        for src in parser.images:
+            clean_src = src.split('?')[0]
+            if clean_src == 'favicon.svg':
+                continue
+            assert clean_src not in seen, f"Duplicate image '{clean_src}' used in both {seen[clean_src]} and {page}!"
+            seen[clean_src] = page
+    assert len(seen) >= 10, f"Expected at least 10 unique images across portfolio, found {len(seen)}"
+    print(f"  [OK] All {len(seen)} portfolio photos and studio visuals are 100% unique (zero duplicates).")
+
+
 def test_design_system_and_a11y():
     print("\n--> Checking Frost & Slate design tokens, accessibility, and anti-slop rules...")
     css_path = os.path.join(ROOT_DIR, 'style.css')
@@ -225,9 +244,10 @@ if __name__ == '__main__':
         test_local_assets_and_links()
         test_editorial_integrity()
         test_zero_visible_slashes_and_photo_placement()
+        test_zero_duplicate_images()
         test_design_system_and_a11y()
         print("\n==================================================")
-        print(" ALL VERIFICATION CHECKS PASSED (5/5 TEST SUITES) ")
+        print(" ALL VERIFICATION CHECKS PASSED (6/6 TEST SUITES) ")
         print("==================================================")
         sys.exit(0)
     except AssertionError as e:

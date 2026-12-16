@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@300;400;500&family=Stack+Sans+Text:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=6.0.0">
+  <link rel="stylesheet" href="style.css?v=7.0.0">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -39,7 +39,7 @@
         <nav aria-label="Primary navigation">
           <ul class="nav-list">
             <li><a href="index.html#experience">Experience</a></li>
-            <li><a href="index.html#work">Work</a></li>
+            <li><a href="index.html#proj-room3d">Work</a></li>
             <li><a href="index.html#recognition">Recognition</a></li>
             <li><a href="personal.html" aria-current="page">Archive</a></li>
             <li><a href="contact.html">Contact</a></li>
@@ -206,26 +206,26 @@
       </div>
     </section>
 
-    <!-- Hardware Tinkering Note -->
+    <!-- Hardware Tinkering Note (Unique Late-Evening Workbench Documentary Photo) -->
     <section class="band band-surface" aria-labelledby="tinkering-heading">
-      <div class="container case-split reveal-item">
+      <div class="container tinkering-split reveal-item">
         <div class="case-copy">
           <h2 id="tinkering-heading" class="section-title">Mechanical tinkering</h2>
           <p class="case-prose">
-            Hardware prototyping sits alongside reading and music as a personal outlet: assembling tracked chassis frames, wiring sensors onto ESP32 and Raspberry Pi boards, testing motor behaviour on the floor, and debugging why the real physical world rarely matches a textbook diagram on the first run.
+            Hardware prototyping sits alongside reading and music as a personal outlet: soldering ESP32 perfboards, sketching feedback loops on dot-grid paper, wiring sensors, and debugging why real physical systems rarely match a textbook curve on the first try.
           </p>
-          <div class="case-actions">
-            <a href="index.html#work" class="btn btn-primary">Back to engineering work</a>
+          <div class="hero-actions">
+            <a href="index.html#proj-autobot" class="btn btn-primary">See AutoBot build</a>
             <a href="contact.html" class="text-link">Get in touch</a>
           </div>
         </div>
 
         <figure class="hero-figure">
           <div class="media-frame">
-            <img src="assets/images/projects/autobot-plate.jpg" alt="Compact matte tracked robotics prototype on a pale concrete bench" width="1152" height="864" loading="lazy">
+            <img src="assets/images/personal/bench-tinkering.jpg" alt="Overhead late-evening photograph of a dark cutting mat with soldering iron, wired ESP32 perfboard, digital caliper, and open notebook with hand-drawn feedback diagrams" width="1152" height="864" loading="lazy">
           </div>
           <figcaption class="figure-caption">
-            <span><strong>Hardware bench</strong> &middot; Tracked mechanics &amp; embedded electronics</span>
+            <span><strong>Evening bench</strong> &middot; Soldering, ESP32 perfboards, and notebook diagrams</span>
           </figcaption>
         </figure>
       </div>
@@ -237,7 +237,7 @@
       <span>Jaijitesh Suryaprakash &middot; VIT Vellore</span>
       <ul class="footer-nav">
         <li><a href="index.html#experience">Experience</a></li>
-        <li><a href="index.html#work">Work</a></li>
+        <li><a href="index.html#proj-room3d">Work</a></li>
         <li><a href="personal.html">Archive</a></li>
         <li><a href="contact.html">Contact</a></li>
         <li><a href="https://github.com/BerrF35" target="_blank" rel="noopener noreferrer">GitHub</a></li>
@@ -250,7 +250,7 @@
   <!-- Three.js for the Interactive 3D Credential -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js" defer></script>
-  <script type="module" src="js/portfolioEngine.js?v=6.0.0"></script>
+  <script type="module" src="js/portfolioEngine.js?v=7.0.0"></script></script>
   <script type="module">
     import { EventBadge3D } from './js/eventBadge3D.js?v=6.0.0';
 
