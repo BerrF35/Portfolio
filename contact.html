@@ -8,28 +8,30 @@
   <meta name="author" content="Jaijitesh Suryaprakash">
   <meta name="theme-color" content="#f7f9fa">
 
-  <!-- Custom Architectural Favicon Suite -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="shortcut icon" href="favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
-  <!-- Typography: Stack Sans Headline + Stack Sans Text -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@300;400;500&family=Stack+Sans+Text:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=7.0.0">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="style.css?v=8.0.0">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
 
-  <header class="site-header">
+  <header class="site-header" id="siteHeader">
     <div class="container nav-bar">
-      <a href="index.html" class="brand-mark" aria-label="Jaijitesh Suryaprakash home">
-        <img src="favicon.svg" alt="" width="24" height="24" class="brand-mark-tile">
-        <span>Jaijitesh Suryaprakash</span>
-      </a>
+      <div class="brand-cluster">
+        <a href="index.html" class="brand-mark" aria-label="Jaijitesh Suryaprakash home">
+          <img src="favicon.svg" alt="" width="24" height="24" class="brand-mark-tile">
+          <span>Jaijitesh Suryaprakash</span>
+        </a>
+        <span id="chapterCrumb" class="chapter-crumb is-active">&middot; Contact</span>
+      </div>
 
       <button type="button" class="mobile-menu-btn" aria-expanded="false" aria-controls="primaryNav">
         <span>Menu</span>
@@ -38,42 +40,52 @@
       <div id="primaryNav" class="nav-primary">
         <nav aria-label="Primary navigation">
           <ul class="nav-list">
-            <li><a href="index.html#experience">Experience</a></li>
-            <li><a href="index.html#proj-room3d">Work</a></li>
-            <li><a href="index.html#recognition">Recognition</a></li>
+            <li><a href="index.html#experience">Vaarta</a></li>
+            <li><a href="index.html#proj-room3d">Builds</a></li>
+            <li><a href="index.html#recognition">ImpactX</a></li>
             <li><a href="personal.html">Archive</a></li>
             <li><a href="contact.html" aria-current="page">Contact</a></li>
           </ul>
         </nav>
 
         <div class="nav-utility">
-          <a href="https://github.com/BerrF35" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://www.linkedin.com/in/jaijitesh/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <button type="button" class="header-tool-btn" id="xrayToggleBtn" aria-pressed="false" title="Toggle schematic X-Ray mode (press X)">
+            <span>Inspect</span>
+            <span class="kbd-hint">X</span>
+          </button>
+          <button type="button" class="header-tool-btn" id="cmdOpenBtn" title="Open command palette (Ctrl K)">
+            <span>Menu</span>
+            <span class="kbd-hint">Ctrl K</span>
+          </button>
         </div>
       </div>
+    </div>
+    <div class="depth-gauge" aria-hidden="true">
+      <div class="depth-gauge-bar" id="depthGaugeBar"></div>
     </div>
   </header>
 
   <main id="main-content">
-    <section class="page-intro" aria-labelledby="contact-heading">
+    <section class="page-intro" data-theme="light" aria-labelledby="contact-heading">
       <div class="container page-intro-grid">
-        <div class="reveal-item">
-          <h1 id="contact-heading" class="hero-title">Get in touch</h1>
-          <p class="hero-lead" style="margin-top: 1rem;">
-            Direct contact for Jaijitesh Suryaprakash, VIT Vellore.
+        <div>
+          <h1 id="contact-heading" class="hero-title">
+            <span class="line-mask"><span class="line-inner" style="--i: 0">Get in touch</span></span>
+          </h1>
+          <p class="hero-lead prologue-enter" style="--d: 200ms; margin-top: 1rem;">
+            Direct correspondence with Jaijitesh Suryaprakash, VIT Vellore.
           </p>
         </div>
-        <p class="section-summary reveal-item">
-          Open to conversations around Summer 2027 internships, frontend and product engineering, embedded robotics projects, and hardware-focused hackathons.
+        <p class="section-summary prologue-enter" style="--d: 280ms">
+          Open to conversations around Summer 2027 internships, frontend and product engineering, embedded robotics builds, and hardware-focused hackathons.
         </p>
       </div>
     </section>
 
-    <section class="band band-surface" aria-label="Direct contact and availability">
+    <section class="band band-surface" data-theme="light" aria-label="Direct contact and availability">
       <div class="container contact-layout">
-        <!-- Left Column: Direct Email + Honest Mailto Composer -->
         <div>
-          <div class="direct-email-strip reveal-item">
+          <div class="direct-email-strip" data-reveal>
             <span class="status-key">Direct email</span>
             <div class="direct-email-row">
               <span class="direct-email-addr">jaijiteshsp@gmail.com</span>
@@ -86,9 +98,9 @@
             </p>
           </div>
 
-          <div class="contact-panel reveal-item">
+          <div class="contact-panel" data-reveal="stagger" style="--stagger: 1">
             <div>
-              <h2 class="case-title" style="font-size: var(--step-lead);">Compose an email draft</h2>
+              <h2 class="section-title" style="font-size: var(--step-lead);">Compose an email draft</h2>
               <p class="form-hint" style="margin-top: 0.35rem;">
                 No third-party form backend: submitting copies the draft to your clipboard and opens your default mail client.
               </p>
@@ -120,10 +132,9 @@
           </div>
         </div>
 
-        <!-- Right Column: Honest Undergraduate Availability + Accessible Native Details FAQ -->
         <div class="form-stack">
-          <div class="contact-panel reveal-item">
-            <h2 class="case-title" style="font-size: var(--step-lead);">Current availability</h2>
+          <div class="contact-panel" data-reveal="stagger" style="--stagger: 1">
+            <h2 class="section-title" style="font-size: var(--step-lead);">Current availability</h2>
 
             <div class="status-rows">
               <div class="status-row">
@@ -155,25 +166,25 @@
             </div>
           </div>
 
-          <section class="contact-panel reveal-item" aria-labelledby="faq-heading">
-            <h2 id="faq-heading" class="case-title" style="font-size: var(--step-lead);">Common questions</h2>
+          <section class="contact-panel" data-reveal="stagger" style="--stagger: 2" aria-labelledby="faq-heading">
+            <h2 id="faq-heading" class="section-title" style="font-size: var(--step-lead);">Common questions</h2>
 
             <div class="faq-accordion">
-              <details open class="reveal-item">
+              <details open>
                 <summary>What kind of roles am I looking for right now?</summary>
                 <div class="faq-answer-inner">
                   I am an undergraduate student graduating in 2029, currently focused on Summer 2027 software engineering internships, frontend and product engineering internships, and meaningful technical collaborations rather than immediate full-time employment.
                 </div>
               </details>
 
-              <details class="reveal-item">
+              <details>
                 <summary>What areas do I work across most actively?</summary>
                 <div class="faq-answer-inner">
                   Frontend product interfaces (React, TypeScript, modern CSS, WebGL), embedded robotics firmware (ESP32, C++, FreeRTOS, PID control), browser-native numerical simulation (WindSim), Android systems in Kotlin (Atlas), and local-first Python tooling.
                 </div>
               </details>
 
-              <details class="reveal-item">
+              <details>
                 <summary>Can I share screenshots or internal code from Vaarta?</summary>
                 <div class="faq-answer-inner">
                   No. I am happy to discuss my frontend architecture choices, workflow, and general contribution areas in conversation, while respecting company confidentiality around internal code and unreleased interfaces.
@@ -185,17 +196,17 @@
       </div>
     </section>
 
-    <section class="band" aria-labelledby="contact-next-heading">
-      <div class="container closing-grid reveal-item">
+    <section class="band" data-theme="light" aria-labelledby="contact-next-heading">
+      <div class="container closing-grid" data-reveal>
         <div>
           <h2 id="contact-next-heading" class="section-title">Explore the stack</h2>
           <p class="closing-statement">
-            If you have not walked through the full engineering story yet, start at Vaarta and follow the builds down to WindSim and AutoBot.
+            If you landed here first, head back to the main walkthrough to inspect Vaarta, the 3D Room, AutoBot's PID tuner, and the WindSim flow lab.
           </p>
         </div>
         <div class="closing-right">
           <div class="closing-links">
-            <a href="index.html" class="btn btn-primary">Back to main walkthrough</a>
+            <a href="index.html" class="text-link">Back to main walkthrough</a>
             <a href="personal.html" class="text-link">Personal archive &amp; 3D badge</a>
           </div>
         </div>
@@ -207,8 +218,8 @@
     <div class="container footer-line">
       <span>Jaijitesh Suryaprakash &middot; VIT Vellore</span>
       <ul class="footer-nav">
-        <li><a href="index.html#experience">Experience</a></li>
-        <li><a href="index.html#proj-room3d">Work</a></li>
+        <li><a href="index.html#experience">Vaarta</a></li>
+        <li><a href="index.html#proj-room3d">Builds</a></li>
         <li><a href="personal.html">Archive</a></li>
         <li><a href="contact.html">Contact</a></li>
         <li><a href="https://github.com/BerrF35" target="_blank" rel="noopener noreferrer">GitHub</a></li>
@@ -218,6 +229,23 @@
     </div>
   </footer>
 
-  <script type="module" src="js/portfolioEngine.js?v=7.0.0"></script>
+  <dialog id="cmdDialog" class="cmd-dialog" closedby="any" aria-label="Command palette">
+    <div class="cmd-head">
+      <input type="search" id="cmdInput" class="cmd-input" placeholder="Jump to a build, X-Ray, or command..." autocomplete="off">
+      <button type="button" id="cmdCloseBtn" class="cmd-close">Esc</button>
+    </div>
+    <ul id="cmdList" class="cmd-list" role="listbox" aria-label="Available commands"></ul>
+    <div class="cmd-foot">
+      <span>Arrows to move &middot; Enter to run</span>
+      <span id="cmdSoundStatus">Tactile clicks: Off</span>
+    </div>
+  </dialog>
+
+  <div id="xrayHud" class="xray-hud" role="status" aria-live="polite">
+    <span id="xrayStats">1440 x 900 &middot; 0 KB framework</span>
+    <button type="button" id="xrayExitBtn">Exit X-Ray (X)</button>
+  </div>
+
+  <script type="module" src="js/portfolioEngine.js?v=8.0.0"></script>
 </body>
 </html>

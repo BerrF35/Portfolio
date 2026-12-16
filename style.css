@@ -1,6 +1,6 @@
 /* ==========================================================================
-   JAIJITESH SURYAPRAKASH — ENGINEERING PORTFOLIO
-   Visual System: Frost & Slate · Down-the-Stack Narrative Architecture
+   JAIJITESH SURYAPRAKASH: PERSONAL ENGINEERING SITE
+   Visual System: Frost & Slate · Purposeful Mechanical Motion & X-Ray Layer
    ========================================================================== */
 
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 */
@@ -21,13 +21,18 @@
 
   --accent: #0d7480;
   --accent-hover: #0a5c66;
-  --accent-tint: #dff0f2;
   --accent-on-dark: #58c2cf;
   --accent-ink: #ffffff;
 
+  /* Schematic X-Ray Mode Tokens */
+  --xray-bg: #131f25;
+  --xray-surface: #1a2931;
+  --xray-surface-strong: #233640;
+  --xray-ink: #edf4f7;
+  --xray-muted: #9eb4be;
+  --xray-wire: rgba(88, 194, 207, 0.34);
+
   --input-border: rgba(31, 48, 56, 0.22);
-  --ui-border: rgba(31, 48, 56, 0.12);
-  --ui-border-dark: rgba(247, 249, 250, 0.14);
   --focus-ring: #0d7480;
   --focus-ring-dark: #58c2cf;
 
@@ -49,18 +54,59 @@
   --radius-control: 2px;
   --radius-media: 0px;
 
-  /* Motion */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-fast: 150ms;
-  --dur-base: 260ms;
-  --dur-slow: 520ms;
+  /* Calibrated Motion Curves (Expo Out, Quart In-Out, Short Exit) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-exit: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  --dur-press: 130ms;
+  --dur-fast: 170ms;
+  --dur-base: 300ms;
+  --dur-reveal: 780ms;
+  --dur-shutter: 1050ms;
+
+  /* View transition circular origin (updated dynamically on X-Ray click) */
+  --vt-x: 85vw;
+  --vt-y: 34px;
+  --vt-r: 150vmax;
 }
 
-/* --- Cross-Document View Transitions (Modern Web Guidance) --- */
+/* --- Cross-Document & Circular X-Ray View Transitions --- */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
   }
+
+  ::view-transition-old(root) {
+    animation: vt-leave 200ms var(--ease-exit) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: vt-arrive 360ms var(--ease-out) 40ms both;
+  }
+
+  html.vt-xray::view-transition-old(root) {
+    animation: none;
+    z-index: 1;
+  }
+
+  html.vt-xray::view-transition-new(root) {
+    z-index: 2;
+    animation: xray-aperture 620ms var(--ease-in-out) both;
+  }
+}
+
+@keyframes vt-leave {
+  to { opacity: 0; }
+}
+
+@keyframes vt-arrive {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+@keyframes xray-aperture {
+  from { clip-path: circle(0px at var(--vt-x) var(--vt-y)); }
+  to { clip-path: circle(var(--vt-r) at var(--vt-x) var(--vt-y)); }
 }
 
 /* --- Reset & Base Surfaces --- */
@@ -142,9 +188,9 @@ a {
   text-decoration: none;
   text-underline-offset: 4px;
   text-decoration-thickness: 1.5px;
-  transition: color var(--dur-fast) var(--ease-out),
-              background-color var(--dur-fast) var(--ease-out),
-              opacity var(--dur-fast) var(--ease-out);
+  transition: color var(--dur-fast) ease,
+              background-color var(--dur-fast) ease,
+              opacity var(--dur-fast) ease;
 }
 
 button, input, textarea, select {
@@ -185,7 +231,9 @@ summary:focus-visible,
 
 .field-dark a:focus-visible,
 .field-dark button:focus-visible,
-.field-dark input:focus-visible {
+.field-dark input:focus-visible,
+html.xray-mode a:focus-visible,
+html.xray-mode button:focus-visible {
   outline-color: var(--focus-ring-dark);
 }
 
@@ -217,24 +265,99 @@ summary:focus-visible,
   font-variant-numeric: tabular-nums;
 }
 
-/* --- Header with Live Chapter Breadcrumb --- */
+/* --- Header: Chapter-Adaptive Surface + Scroll Depth Gauge --- */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
   background-color: var(--bg);
-  transition: background-color var(--dur-fast) var(--ease-out);
+  color: var(--ink);
+  transition: background-color 280ms var(--ease-out),
+              color 280ms var(--ease-out);
 }
 
 .site-header.is-scrolled {
   background-color: var(--surface);
 }
 
+.site-header.is-dark-chapter {
+  background-color: var(--field-dark);
+  color: var(--ink-on-dark);
+}
+
+.site-header.is-dark-chapter .brand-mark,
+.site-header.is-dark-chapter .nav-list a:hover,
+.site-header.is-dark-chapter .nav-list a[aria-current="page"],
+.site-header.is-dark-chapter .nav-list a.is-active {
+  color: var(--ink-on-dark);
+}
+
+.site-header.is-dark-chapter .nav-list a,
+.site-header.is-dark-chapter .nav-utility a {
+  color: var(--muted-on-dark);
+}
+
+.site-header.is-dark-chapter .nav-utility a:hover,
+.site-header.is-dark-chapter .chapter-crumb {
+  color: var(--accent-on-dark);
+}
+
+.site-header.is-dark-chapter .header-tool-btn {
+  background-color: var(--field-dark-surface);
+  color: var(--ink-on-dark);
+}
+
+.site-header.is-dark-chapter .header-tool-btn:hover {
+  background-color: var(--field-dark-elevated);
+}
+
+.site-header.is-dark-chapter .mobile-menu-btn {
+  background-color: var(--field-dark-surface);
+  color: var(--ink-on-dark);
+}
+
+.depth-gauge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: transparent;
+  pointer-events: none;
+  overflow: clip;
+}
+
+.depth-gauge-bar {
+  width: 100%;
+  height: 100%;
+  background-color: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.site-header.is-dark-chapter .depth-gauge-bar {
+  background-color: var(--accent-on-dark);
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .depth-gauge-bar {
+      animation: gauge-fill linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    @keyframes gauge-fill {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+  }
+}
+
 .nav-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1.25rem;
   min-height: 68px;
 }
 
@@ -269,8 +392,10 @@ summary:focus-visible,
   color: var(--accent);
   white-space: nowrap;
   opacity: 0;
-  transform: translateY(2px);
-  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  transform: translateY(3px);
+  transition: opacity var(--dur-base) var(--ease-out),
+              transform var(--dur-base) var(--ease-out),
+              color var(--dur-fast) ease;
 }
 
 .chapter-crumb.is-active {
@@ -278,7 +403,7 @@ summary:focus-visible,
   transform: translateY(0);
 }
 
-@media (max-width: 1060px) {
+@media (max-width: 1120px) {
   .chapter-crumb {
     display: none;
   }
@@ -287,13 +412,13 @@ summary:focus-visible,
 .nav-primary {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 .nav-list {
   display: flex;
   align-items: center;
-  gap: 1.65rem;
+  gap: 1.45rem;
   list-style: none;
 }
 
@@ -326,18 +451,50 @@ summary:focus-visible,
 .nav-utility {
   display: flex;
   align-items: center;
-  gap: 1.15rem;
+  gap: 0.65rem;
 }
 
-.nav-utility a {
+.header-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.72rem;
   font-size: var(--step-small);
   font-weight: 500;
-  color: var(--muted);
+  color: var(--ink);
+  background-color: var(--surface);
+  border-radius: var(--radius-control);
   white-space: nowrap;
+  transition: background-color var(--dur-fast) ease,
+              color var(--dur-fast) ease,
+              transform var(--dur-press) var(--ease-out);
 }
 
-.nav-utility a:hover {
-  color: var(--accent);
+.header-tool-btn:hover {
+  background-color: var(--surface-strong);
+}
+
+.header-tool-btn:active {
+  transform: scale(0.97);
+}
+
+.header-tool-btn[aria-pressed="true"] {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.kbd-hint {
+  font-size: var(--step-small);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.site-header.is-dark-chapter .kbd-hint {
+  color: var(--muted-on-dark);
+}
+
+.header-tool-btn[aria-pressed="true"] .kbd-hint {
+  color: var(--accent-ink);
 }
 
 .mobile-menu-btn {
@@ -353,11 +510,7 @@ summary:focus-visible,
   white-space: nowrap;
 }
 
-.mobile-menu-btn:hover {
-  background-color: var(--surface-strong);
-}
-
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .mobile-menu-btn {
     display: inline-flex;
   }
@@ -367,6 +520,7 @@ summary:focus-visible,
     position: fixed;
     inset: 68px 0 0 0;
     background-color: var(--bg);
+    color: var(--ink);
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
@@ -396,14 +550,9 @@ summary:focus-visible,
   }
 
   .nav-utility {
-    padding-top: 1.5rem;
-    gap: 1.5rem;
-  }
-
-  .nav-utility a {
-    font-size: var(--step-body);
-    color: var(--accent);
-    text-decoration: underline;
+    flex-wrap: wrap;
+    padding-top: 1rem;
+    gap: 0.85rem;
   }
 }
 
@@ -419,13 +568,13 @@ summary:focus-visible,
   font-weight: 500;
   border-radius: var(--radius-control);
   white-space: nowrap;
-  transition: background-color var(--dur-fast) var(--ease-out),
-              color var(--dur-fast) var(--ease-out),
-              transform var(--dur-fast) var(--ease-out);
+  transition: background-color var(--dur-fast) ease,
+              color var(--dur-fast) ease,
+              transform var(--dur-press) var(--ease-out);
 }
 
 .btn:active {
-  transform: translateY(1px);
+  transform: scale(0.97);
 }
 
 .btn-primary {
@@ -491,10 +640,72 @@ summary:focus-visible,
   color: var(--accent-on-dark);
 }
 
-/* --- Prologue (Hero) + Interactive 4-Stratum Stack Cutaway --- */
+/* --- Masked Baseline Load Typesetting (Settles in < 0.9s) --- */
+.line-mask {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.line-inner {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero-title .line-inner {
+    transform: translateY(104%);
+    animation: baseline-rise var(--dur-reveal) var(--ease-expo) forwards;
+    animation-delay: calc(60ms + var(--i, 0) * 90ms);
+  }
+
+  .js .prologue-enter {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: quiet-settle 540ms var(--ease-out) forwards;
+    animation-delay: var(--d, 220ms);
+  }
+}
+
+@keyframes baseline-rise {
+  to { transform: translateY(0); }
+}
+
+@keyframes quiet-settle {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Optical Shutter Reveal on Studio Plates --- */
+.media-frame,
+.diorama-hero-frame,
+.portrait-frame {
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-shutter] {
+    clip-path: inset(8% 0 0 0);
+    transition: clip-path var(--dur-shutter) var(--ease-expo);
+  }
+
+  .js [data-shutter] img {
+    transform: scale(1.06);
+    transition: transform 1200ms var(--ease-expo);
+  }
+
+  .js [data-shutter].is-in {
+    clip-path: inset(0);
+  }
+
+  .js [data-shutter].is-in img {
+    transform: scale(1);
+  }
+}
+
+/* --- Prologue (Human Personal Opening + Pointer-Reactive 4-Stratum Stack) --- */
 .prologue {
   padding-top: clamp(2.75rem, 6vw, 5.25rem);
-  padding-bottom: clamp(3.5rem, 7vw, 6.5rem);
+  padding-bottom: clamp(3.5rem, 7vw, 6.25rem);
 }
 
 .prologue-grid {
@@ -507,7 +718,7 @@ summary:focus-visible,
 .prologue-copy {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.4rem;
   min-width: 0;
 }
 
@@ -536,18 +747,29 @@ summary:focus-visible,
   max-width: 52ch;
 }
 
+.handle-flip {
+  display: inline;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+  cursor: pointer;
+}
+
 .hero-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 1rem 1.65rem;
+  gap: 0.85rem 1.5rem;
   padding-top: 0.35rem;
 }
 
 .hero-meta-line {
   font-size: var(--step-small);
   color: var(--muted);
-  padding-top: 0.25rem;
+  padding-top: 0.2rem;
 }
 
 /* Interactive 4-Stratum Stack Instrument (`data-ui`) */
@@ -557,7 +779,7 @@ summary:focus-visible,
   padding: clamp(1.35rem, 2.5vw, 2rem);
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
+  gap: 1.1rem;
   min-width: 0;
 }
 
@@ -583,13 +805,14 @@ summary:focus-visible,
 .stack-canvas-shell {
   width: 100%;
   background-color: var(--field-dark-surface);
-  overflow: hidden;
+  overflow: clip;
   position: relative;
+  cursor: crosshair;
 }
 
 #heroStackCanvas {
   width: 100%;
-  height: 185px;
+  height: 192px;
   display: block;
 }
 
@@ -610,12 +833,16 @@ summary:focus-visible,
   grid-template-columns: 112px minmax(0, 1fr) auto;
   gap: 0.5rem 1rem;
   align-items: baseline;
-  transition: background-color var(--dur-fast) var(--ease-out),
-              transform var(--dur-fast) var(--ease-out);
+  transition: background-color var(--dur-fast) ease,
+              transform var(--dur-press) var(--ease-out);
 }
 
 .stratum-btn:hover {
   background-color: var(--field-dark-elevated);
+}
+
+.stratum-btn:active {
+  transform: scale(0.99);
 }
 
 .stratum-btn[aria-selected="true"] {
@@ -690,6 +917,7 @@ summary:focus-visible,
 /* --- Narrative Bands & Chapter Bridges --- */
 .band {
   padding-block: var(--space-section);
+  position: relative;
 }
 
 .band-surface {
@@ -737,7 +965,6 @@ summary:focus-visible,
 .media-frame {
   width: 100%;
   aspect-ratio: 4 / 3;
-  overflow: hidden;
   background-color: var(--surface);
   border-radius: var(--radius-media);
 }
@@ -750,13 +977,6 @@ summary:focus-visible,
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform var(--dur-slow) var(--ease-out);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .media-frame:hover img {
-    transform: scale(1.015);
-  }
 }
 
 .figure-caption {
@@ -783,7 +1003,23 @@ summary:focus-visible,
   color: var(--ink-on-dark);
 }
 
-/* --- Chapter I: Vaarta Experience (Editorial Split + Know More Depth Toggle) --- */
+/* --- Witty Margin Annotations (Visible ONLY in Schematic X-Ray Mode) --- */
+.xray-margin-note {
+  display: none;
+  margin-top: 1.25rem;
+  padding: 0.8rem 1rem;
+  background-color: var(--xray-surface);
+  color: var(--accent-on-dark);
+  font-size: var(--step-small);
+  line-height: 1.5;
+  max-width: 62ch;
+}
+
+html.xray-mode .xray-margin-note {
+  display: block;
+}
+
+/* --- Chapter I: Vaarta (Smooth CSS Grid Depth Disclosure) --- */
 .vaarta-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
@@ -814,6 +1050,7 @@ summary:focus-visible,
 
 .depth-toggle-group {
   display: inline-flex;
+  position: relative;
   background-color: var(--bg);
   padding: 4px;
   gap: 4px;
@@ -829,8 +1066,9 @@ summary:focus-visible,
   color: var(--muted);
   border-radius: var(--radius-control);
   white-space: nowrap;
-  transition: background-color var(--dur-fast) var(--ease-out),
-              color var(--dur-fast) var(--ease-out);
+  position: relative;
+  z-index: 1;
+  transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease;
 }
 
 .depth-btn:hover {
@@ -906,17 +1144,31 @@ summary:focus-visible,
   background-color: var(--accent);
 }
 
+/* Smooth Grid-Template-Rows Collapse/Expand */
+.depth-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 320ms var(--ease-expo),
+              opacity 240ms ease;
+}
+
+.depth-collapse.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.depth-collapse-inner {
+  overflow: hidden;
+}
+
 .depth-extra {
-  margin-top: 0.35rem;
+  margin-top: 0.5rem;
   padding: 0.95rem 1.15rem;
   background-color: var(--bg);
   font-size: var(--step-small);
   line-height: 1.58;
   color: var(--ink);
-}
-
-.depth-extra[hidden] {
-  display: none;
 }
 
 @media (max-width: 920px) {
@@ -929,7 +1181,7 @@ summary:focus-visible,
   }
 }
 
-/* --- Chapter II: 3D Room in Your Browser (Full-Stage Isometric Showcase) --- */
+/* --- Chapter II: 3D Room in Your Browser (Scroll-Settling Diorama + Odometer Digits) --- */
 .diorama-stage {
   display: flex;
   flex-direction: column;
@@ -947,7 +1199,6 @@ summary:focus-visible,
   width: 100%;
   max-width: 980px;
   margin-inline: auto;
-  overflow: hidden;
   background-color: var(--field-dark);
 }
 
@@ -955,6 +1206,21 @@ summary:focus-visible,
   width: 100%;
   height: auto;
   display: block;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .diorama-drift img {
+      animation: diorama-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+
+    @keyframes diorama-settle {
+      from { transform: translateY(-3%) scale(1.04); }
+      to { transform: translateY(3%) scale(1); }
+    }
+  }
 }
 
 .diorama-footer-grid {
@@ -1002,7 +1268,7 @@ summary:focus-visible,
   }
 }
 
-/* --- Chapter III: AutoBot (Hardware Story + Visual Vertical 12-Layer Stack) --- */
+/* --- Chapter III: AutoBot (12-Layer Stack + Live Interactive PID Step Tuner) --- */
 .autobot-intro {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
@@ -1015,15 +1281,15 @@ summary:focus-visible,
   background-color: var(--surface);
   padding: clamp(1.5rem, 3vw, 2.5rem);
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
-  gap: clamp(1.5rem, 3vw, 3rem);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
   align-items: start;
 }
 
 .stack-tiers {
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
+  gap: 1.1rem;
 }
 
 .tier-row {
@@ -1053,12 +1319,17 @@ summary:focus-visible,
   font-weight: 500;
   border-radius: var(--radius-control);
   line-height: 1.3;
-  transition: background-color var(--dur-fast) var(--ease-out),
-              color var(--dur-fast) var(--ease-out);
+  transition: background-color var(--dur-fast) ease,
+              color var(--dur-fast) ease,
+              transform var(--dur-press) var(--ease-out);
 }
 
 .layer-chip:hover {
   background-color: var(--surface-strong);
+}
+
+.layer-chip:active {
+  transform: scale(0.98);
 }
 
 .layer-chip[aria-selected="true"] {
@@ -1066,13 +1337,19 @@ summary:focus-visible,
   color: var(--bg);
 }
 
-.layer-inspector {
-  background-color: var(--bg);
-  padding: clamp(1.35rem, 2.5vw, 1.85rem);
+.layer-right-col {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
-  min-height: 260px;
+  gap: 1rem;
+}
+
+.layer-inspector {
+  background-color: var(--bg);
+  padding: clamp(1.25rem, 2.2vw, 1.65rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 210px;
 }
 
 .inspector-meta {
@@ -1090,13 +1367,61 @@ summary:focus-visible,
 .inspector-body {
   font-size: var(--step-body);
   color: var(--ink);
-  line-height: 1.58;
+  line-height: 1.56;
 }
 
 .inspector-hw {
   font-size: var(--step-small);
   color: var(--muted);
-  padding-top: 0.45rem;
+  padding-top: 0.35rem;
+}
+
+/* Interactive Mini PID Step-Response Lab */
+.pid-tuner {
+  background-color: var(--field-dark);
+  color: var(--ink-on-dark);
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.pid-tuner-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: var(--step-small);
+}
+
+.pid-tuner-head strong {
+  font-weight: 500;
+  color: var(--ink-on-dark);
+}
+
+.pid-status {
+  color: var(--accent-on-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+#pidCanvas {
+  width: 100%;
+  height: 108px;
+  display: block;
+  background-color: var(--field-dark-surface);
+}
+
+.pid-sliders {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1.25rem;
+}
+
+.pid-quip {
+  font-size: var(--step-small);
+  color: var(--muted-on-dark);
+  line-height: 1.45;
 }
 
 @media (max-width: 960px) {
@@ -1107,12 +1432,13 @@ summary:focus-visible,
 }
 
 @media (max-width: 640px) {
-  .tier-blocks {
+  .tier-blocks,
+  .pid-sliders {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-/* --- Chapter IV: WindSim Deep Slate Wind Tunnel + Dual-Airfoil Lab --- */
+/* --- Chapter IV: WindSim Deep Slate Wind Tunnel + Drag-to-Pitch Lab --- */
 .windsim-layout {
   display: flex;
   flex-direction: column;
@@ -1219,7 +1545,9 @@ summary:focus-visible,
 .instrument-canvas-wrap {
   width: 100%;
   background-color: var(--field-dark);
-  overflow: hidden;
+  overflow: clip;
+  cursor: ns-resize;
+  touch-action: none;
 }
 
 #windsimLabCanvas {
@@ -1298,7 +1626,7 @@ summary:focus-visible,
   }
 }
 
-/* --- Chapter V: Personal Systems (Atlas + Interactive Berry & PerfMon) --- */
+/* --- Chapter V: Personal Systems (Atlas SVG Route + Berry + PerfMon) --- */
 .atlas-feature {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
@@ -1308,12 +1636,31 @@ summary:focus-visible,
 }
 
 .atlas-journey-strip {
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
   background-color: var(--surface);
   padding: 1.25rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
+}
+
+.atlas-route-svg {
+  width: 100%;
+  height: 52px;
+  background-color: var(--bg);
+}
+
+.atlas-route-leg {
+  fill: none;
+  stroke: var(--surface-strong);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: stroke 260ms var(--ease-out), stroke-width 260ms var(--ease-out);
+}
+
+.atlas-route-leg.is-active {
+  stroke: var(--accent);
+  stroke-width: 4;
 }
 
 .journey-segments {
@@ -1330,8 +1677,7 @@ summary:focus-visible,
   font-size: var(--step-small);
   font-weight: 500;
   border-radius: var(--radius-control);
-  transition: background-color var(--dur-fast) var(--ease-out),
-              color var(--dur-fast) var(--ease-out);
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
 }
 
 .segment-btn:hover {
@@ -1349,7 +1695,7 @@ summary:focus-visible,
   line-height: 1.55;
 }
 
-/* Interactive Desktop Systems Pair (Berry + Performance Monitor) */
+/* Interactive Desktop Systems Pair */
 .desktop-systems-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1391,6 +1737,7 @@ summary:focus-visible,
   font-size: var(--step-small);
   font-weight: 500;
   border-radius: var(--radius-control);
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
 }
 
 .wb-tab[aria-pressed="true"],
@@ -1413,6 +1760,12 @@ summary:focus-visible,
   gap: 0.5rem 1rem;
   align-items: baseline;
   font-size: var(--step-small);
+  transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+}
+
+.pipeline-step.is-pulsing {
+  opacity: 0.45;
+  transform: translateX(4px);
 }
 
 .pipeline-stage {
@@ -1832,6 +2185,20 @@ summary:focus-visible,
   align-items: end;
 }
 
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem clamp(2rem, 5vw, 5rem);
+  align-items: end;
+  margin-bottom: clamp(2.5rem, 4.5vw, 4rem);
+}
+
+@media (max-width: 820px) {
+  .section-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .archive-portrait-row {
   display: grid;
   grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
@@ -1842,7 +2209,6 @@ summary:focus-visible,
 .portrait-frame {
   width: 100%;
   aspect-ratio: 4 / 5;
-  overflow: hidden;
   background-color: var(--surface);
 }
 
@@ -1888,7 +2254,7 @@ summary:focus-visible,
   width: 100%;
   height: 440px;
   background-color: var(--field-dark-surface);
-  overflow: hidden;
+  overflow: clip;
   cursor: grab;
   touch-action: none;
 }
@@ -1910,20 +2276,6 @@ summary:focus-visible,
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.5rem 1.25rem;
-}
-
-.section-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 1.25rem clamp(2rem, 5vw, 5rem);
-  align-items: end;
-  margin-bottom: clamp(2.5rem, 4.5vw, 4rem);
-}
-
-@media (max-width: 820px) {
-  .section-head {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 .influences-split {
@@ -1981,7 +2333,7 @@ summary:focus-visible,
 .media-square {
   width: 100%;
   aspect-ratio: 1 / 1;
-  overflow: hidden;
+  overflow: clip;
   background-color: var(--surface);
 }
 
@@ -1989,7 +2341,7 @@ summary:focus-visible,
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform var(--dur-slow) var(--ease-out);
+  transition: transform 600ms var(--ease-expo);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -2008,6 +2360,13 @@ summary:focus-visible,
   font-size: var(--step-small);
   color: var(--muted);
   line-height: 1.45;
+}
+
+.worldline-btn {
+  display: inline;
+  font-weight: 500;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
 }
 
 .tinkering-split {
@@ -2116,8 +2475,7 @@ summary:focus-visible,
   border-radius: var(--radius-control);
   color: var(--ink);
   font-size: var(--step-body);
-  transition: border-color var(--dur-fast) var(--ease-out),
-              background-color var(--dur-fast) var(--ease-out);
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
 }
 
 .form-control::placeholder {
@@ -2190,7 +2548,7 @@ textarea.form-control {
   background-color: var(--accent);
 }
 
-/* --- Accessible Native Details Accordion (Modern Web Guidance) --- */
+/* --- Native Details Accordion (Modern Web Guidance) --- */
 .faq-accordion {
   display: flex;
   flex-direction: column;
@@ -2270,6 +2628,208 @@ textarea.form-control {
   }
 }
 
+/* --- Native HTML `<dialog>` Command Palette (Modern Web Guidance Top-Layer) --- */
+.cmd-dialog {
+  margin: auto;
+  width: min(560px, calc(100vw - 2rem));
+  max-height: min(540px, 80svh);
+  padding: 0;
+  border: 2px solid var(--field-dark-elevated);
+  border-radius: var(--radius-control);
+  background-color: var(--field-dark);
+  color: var(--ink-on-dark);
+  overflow: hidden;
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 240ms;
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cmd-dialog {
+    transform: translateY(10px) scale(0.98);
+  }
+}
+
+.cmd-dialog[open]:not([data-closing]) {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cmd-dialog[open]:not([data-closing]) {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@starting-style {
+  .cmd-dialog[open]:not([data-closing]) {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+
+.cmd-dialog::backdrop {
+  background-color: rgba(18, 29, 35, 0);
+  transition-property: background-color, display, overlay;
+  transition-duration: 240ms;
+  transition-timing-function: ease;
+  transition-behavior: allow-discrete;
+}
+
+.cmd-dialog[open]:not([data-closing])::backdrop {
+  background-color: rgba(18, 29, 35, 0.58);
+}
+
+@starting-style {
+  .cmd-dialog[open]:not([data-closing])::backdrop {
+    background-color: rgba(18, 29, 35, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cmd-dialog,
+  .cmd-dialog::backdrop {
+    transition-duration: 80ms;
+  }
+}
+
+.cmd-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.15rem;
+  background-color: var(--field-dark-surface);
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--dur-fast) ease;
+}
+
+.cmd-head:focus-within {
+  border-bottom-color: var(--accent-on-dark);
+}
+
+.cmd-input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  color: var(--ink-on-dark);
+  font-size: var(--step-body);
+  outline: none;
+}
+
+.cmd-input:focus-visible {
+  outline: none;
+}
+
+.cmd-input::placeholder {
+  color: var(--muted-on-dark);
+}
+
+.cmd-close {
+  padding: 0.35rem 0.65rem;
+  background-color: var(--field-dark);
+  color: var(--muted-on-dark);
+  font-size: var(--step-small);
+  border-radius: var(--radius-control);
+}
+
+.cmd-close:hover {
+  color: var(--ink-on-dark);
+}
+
+.cmd-list {
+  list-style: none;
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.cmd-item-btn {
+  width: 100%;
+  text-align: left;
+  padding: 0.72rem 0.9rem;
+  border-radius: var(--radius-control);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  color: var(--ink-on-dark);
+  font-size: var(--step-body);
+}
+
+.cmd-item-btn:hover,
+.cmd-item-btn.is-focused {
+  background-color: var(--field-dark-surface);
+}
+
+.cmd-item-meta {
+  font-size: var(--step-small);
+  color: var(--accent-on-dark);
+  white-space: nowrap;
+}
+
+.cmd-foot {
+  padding: 0.7rem 1.15rem;
+  background-color: var(--field-dark-surface);
+  font-size: var(--step-small);
+  color: var(--muted-on-dark);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* --- Schematic X-Ray Mode Overrides (`html.xray-mode`) --- */
+html.xray-mode {
+  --bg: var(--xray-bg);
+  --surface: var(--xray-surface);
+  --surface-strong: var(--xray-surface-strong);
+  --ink: var(--xray-ink);
+  --muted: var(--xray-muted);
+  --accent: #58c2cf;
+  --accent-hover: #7ad3de;
+  --accent-ink: #131f25;
+}
+
+html.xray-mode section,
+html.xray-mode article,
+html.xray-mode aside,
+html.xray-mode figure {
+  outline: 1px dashed var(--xray-wire);
+  outline-offset: -1px;
+}
+
+.xray-hud {
+  position: fixed;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  background-color: var(--field-dark);
+  color: var(--accent-on-dark);
+  padding: 0.65rem 1rem;
+  font-size: var(--step-small);
+  font-variant-numeric: tabular-nums;
+  z-index: 880;
+  border-radius: var(--radius-control);
+  outline: 1px solid var(--xray-wire);
+  display: none;
+  align-items: center;
+  gap: 1rem;
+}
+
+html.xray-mode .xray-hud {
+  display: inline-flex;
+}
+
+.xray-hud button {
+  color: var(--ink-on-dark);
+  text-decoration: underline;
+  font-size: var(--step-small);
+}
+
 /* --- 404 Page --- */
 .not-found-wrap {
   min-height: calc(100svh - 160px);
@@ -2316,34 +2876,20 @@ textarea.form-control {
   transform: translateY(0);
 }
 
-/* --- Subtle Scroll Entry Motion (Progressive Enhancement) --- */
+/* --- Choreographed Section Entrances (No Generic Same-Fade Stamp) --- */
 @media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    @keyframes reveal-quiet {
-      from {
-        opacity: 0.25;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .reveal-item {
-      animation: reveal-quiet auto linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 28%;
-    }
-  }
-
-  .js-reveal-fallback .reveal-item {
+  .js [data-reveal] {
     opacity: 0;
     transform: translateY(18px);
-    transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out);
+    transition: opacity 640ms var(--ease-expo),
+                transform 760ms var(--ease-expo);
   }
 
-  .js-reveal-fallback .reveal-item.is-shown {
+  .js [data-reveal="stagger"] {
+    transition-delay: calc(var(--stagger, 0) * 75ms);
+  }
+
+  .js [data-reveal].is-in {
     opacity: 1;
     transform: translateY(0);
   }
