@@ -1,7 +1,7 @@
 {
   "name": "jaijitesh-portfolio",
-  "version": "6.0.0",
-  "description": "Jaijitesh Suryaprakash — Software, Systems & Robotics Portfolio",
+  "version": "9.0.0",
+  "description": "Personal website and projects by Jaijitesh Suryaprakash (Berry)",
   "type": "module",
   "scripts": {
     "dev": "python -m http.server 8088",
@@ -10,11 +10,11 @@
   },
   "keywords": [
     "portfolio",
-    "systems-engineering",
+    "frontend",
     "robotics",
-    "editorial",
-    "minimalist",
+    "esp32",
     "cfd",
+    "threejs",
     "vit-vellore",
     "jaijitesh"
   ],

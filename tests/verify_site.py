@@ -1,10 +1,7 @@
 """
-Automated Verification Suite for Jaijitesh Suryaprakash's Portfolio
-Checks:
-- HTML existence and link/asset integrity
-- Custom architectural favicon suite (SVG, PNG, ICO, Apple Touch)
-- Editorial integrity (no unverified metrics, no private repo leaks, no CGPA, honest availability)
-- Visual system tokens, accessibility, and anti-slop guarantees
+Verification script for my portfolio site.
+Checks HTML integrity, logo and favicon files, local asset links,
+honest project wording, unique images, and basic CSS/a11y guards.
 """
 
 import os
@@ -41,22 +38,22 @@ class LinkExtractor(HTMLParser):
 
 
 def test_html_files_exist():
-    print("--> Checking HTML files and custom favicon suite...")
+    print("--> Checking HTML files, PNG logo, and favicon files...")
     for page in PAGES:
         path = os.path.join(ROOT_DIR, page)
         assert os.path.exists(path), f"Missing page: {page}"
         size = os.path.getsize(path)
-        assert size > 500, f"Page {page} appears suspiciously small ({size} bytes)"
+        assert size > 500, f"Page {page} is unexpectedly small ({size} bytes)"
         print(f"  [OK] {page} ({size} bytes)")
 
-    for icon_file in ['favicon.svg', 'favicon-32x32.png', 'favicon.ico', 'apple-touch-icon.png']:
+    for icon_file in ['assets/images/logo.png', 'favicon-32x32.png', 'favicon.ico', 'apple-touch-icon.png', 'favicon.svg']:
         icon_path = os.path.join(ROOT_DIR, icon_file)
-        assert os.path.exists(icon_path) and os.path.getsize(icon_path) > 0, f"Missing favicon asset: {icon_file}"
-    print("  [OK] Custom JS architectural favicon suite present.")
+        assert os.path.exists(icon_path) and os.path.getsize(icon_path) > 0, f"Missing logo/favicon file: {icon_file}"
+    print("  [OK] PNG logo and favicon set present.")
 
 
 def test_local_assets_and_links():
-    print("\n--> Checking local asset links, favicons, scripts, and internal targets...")
+    print("\n--> Checking local assets, favicons, scripts, and links...")
     for page in PAGES:
         path = os.path.join(ROOT_DIR, page)
         with open(path, 'r', encoding='utf-8') as f:
@@ -65,7 +62,8 @@ def test_local_assets_and_links():
         parser = LinkExtractor()
         parser.feed(content)
 
-        assert 'favicon.svg' in parser.icons, f"In {page}: missing SVG favicon link"
+        assert 'favicon-32x32.png' in parser.icons, f"In {page}: missing PNG favicon link"
+        assert 'assets/images/logo.png' in parser.images, f"In {page}: missing header PNG logo"
 
         for src in parser.images:
             if not src.startswith(('http://', 'https://', 'data:')):
@@ -91,13 +89,13 @@ def test_local_assets_and_links():
                 clean_href = href.split('#')[0].split('?')[0]
                 if clean_href:
                     link_path = os.path.join(ROOT_DIR, clean_href)
-                    assert os.path.exists(link_path), f"In {page}: internal link broken: {clean_href}"
+                    assert os.path.exists(link_path), f"In {page}: broken internal link: {clean_href}"
 
-        print(f"  [OK] {page} assets, favicons, styles, scripts, and local links verified.")
+        print(f"  [OK] {page} verified.")
 
 
-def test_editorial_integrity():
-    print("\n--> Verifying editorial accuracy, honesty constraints, and zero AI tropes...")
+def test_content_and_honesty():
+    print("\n--> Checking factual details and guarding against leftover boilerplate...")
     forbidden_terms = [
         'INSERT MEDIA',
         'visitorCounter.js',
@@ -123,6 +121,9 @@ def test_editorial_integrity():
         'Space Mono',
         'VERIFIED TRAJECTORY',
         'TRANSMISSION CHANNEL',
+        'Modern Web Guidance',
+        'Priority #1',
+        'Hallmark',
     ]
 
     for page in PAGES:
@@ -131,7 +132,7 @@ def test_editorial_integrity():
             content = f.read()
 
         for term in forbidden_terms:
-            assert term not in content, f"Forbidden or outdated term '{term}' found in {page}!"
+            assert term not in content, f"Forbidden or leftover term '{term}' found in {page}!"
 
     with open(os.path.join(ROOT_DIR, 'index.html'), 'r', encoding='utf-8') as f:
         index_html = f.read()
@@ -166,13 +167,13 @@ def test_editorial_integrity():
         'id="windsimLabCanvas"',
     ]
     for term in required_index_terms:
-        assert term.lower() in index_html.lower(), f"Missing required content '{term}' in index.html"
+        assert term.lower() in index_html.lower(), f"Missing expected content '{term}' in index.html"
 
-    print("  [OK] All verified identity, experience, project, and honesty checks passed.")
+    print("  [OK] Content accuracy and honesty checks passed.")
 
 
-def test_zero_visible_slashes_and_photo_placement():
-    print("\n--> Checking zero visible slashes in text nodes and archive portrait placement...")
+def test_clean_text_and_photo_placement():
+    print("\n--> Checking visible text formatting and portrait placement...")
     for page in PAGES:
         path = os.path.join(ROOT_DIR, page)
         with open(path, 'r', encoding='utf-8') as f:
@@ -186,19 +187,20 @@ def test_zero_visible_slashes_and_photo_placement():
 
     with open(os.path.join(ROOT_DIR, 'index.html'), 'r', encoding='utf-8') as f:
         index_content = f.read()
-    assert 'portrait_full_body.jpg' not in index_content, "Personal portrait must remain in archive only!"
+    assert 'portrait_full_body.jpg' not in index_content, "Personal portrait should stay on personal.html only."
 
     with open(os.path.join(ROOT_DIR, 'personal.html'), 'r', encoding='utf-8') as f:
         personal_content = f.read()
-    assert 'portrait_full_body.jpg' in personal_content, "Personal portrait missing from personal.html!"
-    assert 'Clair Obscur: Expedition 33' in personal_content, "e33.jpg must be accurately titled in personal.html!"
+    assert 'portrait_full_body.jpg' in personal_content, "Personal portrait missing from personal.html."
+    assert 'Clair Obscur: Expedition 33' in personal_content, "e33.jpg title missing in personal.html."
 
-    print("  [OK] Clean typography and accurate media placement verified.")
+    print("  [OK] Clean text and portrait placement verified.")
 
 
 def test_zero_duplicate_images():
-    print("\n--> Checking that no photo or plate is repeated across pages or sections...")
+    print("\n--> Checking that no project or personal photo is repeated...")
     seen = {}
+    shared_brand_marks = {'assets/images/logo.png', 'favicon.svg'}
     for page in PAGES:
         path = os.path.join(ROOT_DIR, page)
         with open(path, 'r', encoding='utf-8') as f:
@@ -207,56 +209,57 @@ def test_zero_duplicate_images():
         parser.feed(content)
         for src in parser.images:
             clean_src = src.split('?')[0]
-            if clean_src == 'favicon.svg':
+            if clean_src in shared_brand_marks:
                 continue
             assert clean_src not in seen, f"Duplicate image '{clean_src}' used in both {seen[clean_src]} and {page}!"
             seen[clean_src] = page
-    assert len(seen) >= 10, f"Expected at least 10 unique images across portfolio, found {len(seen)}"
-    print(f"  [OK] All {len(seen)} portfolio photos and studio visuals are 100% unique (zero duplicates).")
+    assert len(seen) >= 10, f"Expected at least 10 unique photos across the site, found {len(seen)}"
+    print(f"  [OK] All {len(seen)} photos and visuals are unique.")
 
 
-def test_design_system_and_a11y():
-    print("\n--> Checking Frost & Slate design tokens, accessibility, and anti-slop rules...")
+def test_styles_and_a11y():
+    print("\n--> Checking CSS tokens, accessibility rules, and clean styling...")
     css_path = os.path.join(ROOT_DIR, 'style.css')
     assert os.path.exists(css_path), "style.css missing!"
     with open(css_path, 'r', encoding='utf-8') as f:
         css = f.read()
 
-    assert '--bg: #f7f9fa;' in css, "Missing Frost ground token"
-    assert '--ink: #1f3038;' in css, "Missing Slate ink token"
-    assert '--accent: #0d7480;' in css, "Missing instrument teal accent token"
-    assert 'Stack Sans Headline' in css, "Missing Stack Sans Headline font token"
-    assert 'Stack Sans Text' in css, "Missing Stack Sans Text font token"
+    assert '--bg: #f7f9fa;' in css, "Missing background token"
+    assert '--ink: #1f3038;' in css, "Missing ink token"
+    assert '--accent: #0d7480;' in css, "Missing accent token"
+    assert 'Stack Sans Headline' in css, "Missing Stack Sans Headline font"
+    assert 'Stack Sans Text' in css, "Missing Stack Sans Text font"
     assert 'prefers-reduced-motion' in css, "Missing prefers-reduced-motion support"
-    assert ':focus-visible' in css, "Missing :focus-visible outline rule"
-    assert '@view-transition' in css, "Missing Modern Web Guidance cross-document view transition"
-    assert 'overflow-x: clip' in css, "Missing overflow-x: clip responsive guard"
-    assert '999px' not in css, "Found forbidden 999px pill radius in style.css!"
-    assert 'backdrop-filter' not in css, "Found forbidden glassmorphic backdrop-filter in style.css!"
-    assert 'linear-gradient' not in css, "Found forbidden CSS gradient in style.css!"
-    assert 'radial-gradient' not in css, "Found forbidden radial-gradient in style.css!"
+    assert ':focus-visible' in css, "Missing :focus-visible rule"
+    assert '@view-transition' in css, "Missing cross-document view transition"
+    assert 'overflow-x: clip' in css, "Missing overflow-x: clip guard"
+    assert '999px' not in css, "Found 999px pill radius in style.css"
+    assert 'backdrop-filter' not in css, "Found backdrop-filter in style.css"
+    assert 'linear-gradient' not in css, "Found linear-gradient in style.css"
+    assert 'radial-gradient' not in css, "Found radial-gradient in style.css"
+    assert 'Hallmark' not in css, "Leftover comment found in style.css"
 
-    print("  [OK] Frost & Slate tokens, typography, modern CSS features, and anti-slop rules verified.")
+    print("  [OK] CSS tokens and accessibility rules verified.")
 
 
 if __name__ == '__main__':
     print("==================================================")
-    print(" JAIJITESH SURYAPRAKASH PORTFOLIO VERIFICATION    ")
+    print(" PORTFOLIO SITE VERIFICATION                      ")
     print("==================================================")
     try:
         test_html_files_exist()
         test_local_assets_and_links()
-        test_editorial_integrity()
-        test_zero_visible_slashes_and_photo_placement()
+        test_content_and_honesty()
+        test_clean_text_and_photo_placement()
         test_zero_duplicate_images()
-        test_design_system_and_a11y()
+        test_styles_and_a11y()
         print("\n==================================================")
-        print(" ALL VERIFICATION CHECKS PASSED (6/6 TEST SUITES) ")
+        print(" ALL CHECKS PASSED (6/6)                          ")
         print("==================================================")
         sys.exit(0)
     except AssertionError as e:
-        print(f"\n[FAIL] Assertion failed: {e}")
+        print(f"\n[FAIL] {e}")
         sys.exit(1)
     except Exception as e:
-        print(f"\n[ERROR] Unexpected error: {e}")
+        print(f"\n[ERROR] {e}")
         sys.exit(2)

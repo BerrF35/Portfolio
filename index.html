@@ -3,29 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jaijitesh Suryaprakash: Software, Systems &amp; Robotics</title>
-  <meta name="description" content="Personal engineering portfolio of Jaijitesh Suryaprakash (Berry). Fourth-semester IT undergraduate at VIT Vellore and Frontend Developer Intern at Vaarta.">
+  <title>Jaijitesh Suryaprakash</title>
+  <meta name="description" content="I'm Jaijitesh (Berry), a fourth-semester IT student at VIT Vellore and frontend intern at Vaarta. I build web interfaces, 3D rooms, robotics firmware, and fluid sims.">
   <meta name="author" content="Jaijitesh Suryaprakash">
   <meta name="theme-color" content="#f7f9fa">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Jaijitesh Suryaprakash: Software, Systems &amp; Robotics">
-  <meta property="og:description" content="Following software from startup product interfaces and 3D WebGL rooms down through Android tracking, fluid physics, and ESP32 robotics firmware.">
+  <meta property="og:title" content="Jaijitesh Suryaprakash">
+  <meta property="og:description" content="Frontend work, 3D browser rooms, ESP32 robotics firmware, fluid dynamics, and local-first tools I've built.">
   <meta property="og:url" content="https://berrf35.github.io/Portfolio/">
 
-  <!-- Custom Architectural JS Favicon Suite -->
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="shortcut icon" href="favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
-  <!-- Typography: Stack Sans Headline + Stack Sans Text -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@300;400;500&family=Stack+Sans+Text:wght@400;500;600&display=swap" rel="stylesheet">
 
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="style.css?v=8.0.0">
+  <link rel="stylesheet" href="style.css?v=9.0.0">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -34,7 +32,7 @@
     <div class="container nav-bar">
       <div class="brand-cluster">
         <a href="index.html" class="brand-mark" aria-label="Jaijitesh Suryaprakash home">
-          <img src="favicon.svg" alt="" width="24" height="24" class="brand-mark-tile">
+          <img src="assets/images/logo.png" alt="" width="28" height="28" class="brand-mark-tile">
           <span>Jaijitesh Suryaprakash</span>
         </a>
         <span id="chapterCrumb" class="chapter-crumb" aria-live="polite"></span>
@@ -48,20 +46,20 @@
         <nav aria-label="Primary navigation">
           <ul class="nav-list">
             <li><a href="#experience">Experience</a></li>
-            <li><a href="#proj-room3d">Builds</a></li>
+            <li><a href="#proj-room3d">Projects</a></li>
             <li><a href="#recognition">ImpactX</a></li>
-            <li><a href="personal.html">Archive</a></li>
+            <li><a href="personal.html">Personal</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </nav>
 
         <div class="nav-utility">
-          <button type="button" class="header-tool-btn" id="xrayToggleBtn" aria-pressed="false" title="Toggle schematic X-Ray mode (press X)">
-            <span>Inspect</span>
+          <button type="button" class="header-tool-btn" id="xrayToggleBtn" aria-pressed="false" title="Toggle X-Ray view (press X)">
+            <span>X-Ray</span>
             <span class="kbd-hint">X</span>
           </button>
-          <button type="button" class="header-tool-btn" id="cmdOpenBtn" title="Open command palette (Ctrl K)">
-            <span>Menu</span>
+          <button type="button" class="header-tool-btn" id="cmdOpenBtn" title="Open quick jump menu (Ctrl K)">
+            <span>Jump</span>
             <span class="kbd-hint">Ctrl K</span>
           </button>
         </div>
@@ -73,7 +71,7 @@
   </header>
 
   <main id="main-content">
-    <!-- Prologue: Human Builder Opening + Pointer-Reactive 4-Stratum Stack Instrument -->
+    <!-- Intro -->
     <section class="prologue" data-chapter="Intro" data-theme="light" aria-labelledby="hero-heading">
       <div class="container prologue-grid">
         <div class="prologue-copy">
@@ -82,46 +80,46 @@
             <span class="line-mask"><span class="line-inner" style="--i: 1">Suryaprakash</span></span>
           </h1>
           <p class="hero-lead prologue-enter" style="--d: 210ms">
-            Fourth-semester IT student at VIT Vellore, Frontend Developer Intern at Vaarta, and mostly <button type="button" id="handleFlipBtn" class="handle-flip" title="Click to toggle handle">Berry</button> online.
+            I'm an IT undergrad at VIT Vellore, currently interning on frontend at Vaarta. Online I usually go by <button type="button" id="handleFlipBtn" class="handle-flip" title="Click to flip handle">Berry</button>.
           </p>
           <p class="hero-story prologue-enter" style="--d: 290ms">
-            I have a stubborn habit of opening the black box underneath whatever I am building. Sometimes that stays in the browser, like startup interfaces or a 3D workstation; sometimes it ends with a twelve-layer ESP32 robot or a Lattice Boltzmann fluid solver on my desk.
+            I like taking things apart to see how they actually work underneath. Half the time that keeps me in the browser building interfaces or a 3D desk; the other half it turns into ESP32 robotics firmware, an Android tracker, or a fluid solver running on my laptop.
           </p>
           <div class="hero-actions prologue-enter" style="--d: 360ms">
-            <a href="#experience" class="text-link">Start with Vaarta</a>
-            <a href="#proj-windsim" class="text-link">Pitch the WindSim wing</a>
+            <a href="#experience" class="text-link">What I'm working on</a>
+            <a href="#proj-windsim" class="text-link">Try the airfoil tunnel</a>
             <button type="button" class="text-link" data-action="copy-email" data-email="jaijiteshsp@gmail.com">
-              Copy email
+              Copy my email
             </button>
           </div>
           <p class="hero-meta-line prologue-enter" style="--d: 420ms">
-            VIT Vellore (2025&ndash;2029) &middot; Looking toward Summer 2027 internships &middot; Press X to inspect the page itself
+            VIT Vellore (2025&ndash;2029), fourth semester. Looking toward Summer 2027 internships. Hit X if you want to peek under this page.
           </p>
           <p class="xray-margin-note">
-            X-Ray note: 0 KB React, 0 KB bundler, plain ES modules and CSS tokens. The aperture transition you just triggered expanded from your exact click coordinates via the View Transitions API.
+            X-Ray note: No React and no bundler on this site, just plain HTML, CSS, and ES modules. The circle reveal you just saw expands from wherever you clicked using the View Transitions API.
           </p>
         </div>
 
-        <!-- Pointer-Reactive 4-Stratum Stack Cutaway -->
-        <aside class="stack-instrument prologue-enter" style="--d: 240ms" id="heroStack" data-ui aria-label="Interactive engineering stack explorer">
+        <!-- Interactive 4-layer stack sketch -->
+        <aside class="stack-instrument prologue-enter" style="--d: 240ms" id="heroStack" data-ui aria-label="Interactive look at what I build">
           <div class="stack-instrument-head">
-            <span class="stack-instrument-title">Where my time goes</span>
-            <span class="stack-instrument-hint">Move across the canvas or pick a layer</span>
+            <span class="stack-instrument-title">Stuff I build across</span>
+            <span class="stack-instrument-hint">Hover the canvas or pick a row</span>
           </div>
 
           <div class="stack-canvas-shell" id="heroStackShell">
-            <canvas id="heroStackCanvas" width="560" height="192" aria-label="Pointer-reactive schematic of the selected engineering layer"></canvas>
+            <canvas id="heroStackCanvas" width="560" height="192" aria-label="Interactive canvas sketch for the chosen project group"></canvas>
           </div>
 
-          <div class="stack-strata" role="tablist" aria-label="Engineering stack layers">
+          <div class="stack-strata" role="tablist" aria-label="Project areas">
             <button type="button" class="stratum-btn" role="tab" aria-selected="true" data-stratum="surface">
-              <span class="stratum-name">Surface</span>
-              <span class="stratum-builds">Vaarta &middot; 3D Room in Your Browser</span>
-              <span class="stratum-go">Web &amp; 3D</span>
+              <span class="stratum-name">Web &amp; 3D</span>
+              <span class="stratum-builds">Vaarta, 3D Room in Your Browser</span>
+              <span class="stratum-go">Browser</span>
             </button>
             <button type="button" class="stratum-btn" role="tab" aria-selected="false" data-stratum="silicon">
               <span class="stratum-name">Hardware</span>
-              <span class="stratum-builds">AutoBot &middot; FarmAssist AI</span>
+              <span class="stratum-builds">AutoBot, FarmAssist AI</span>
               <span class="stratum-go">ESP32 &amp; Pi</span>
             </button>
             <button type="button" class="stratum-btn" role="tab" aria-selected="false" data-stratum="physics">
@@ -130,68 +128,68 @@
               <span class="stratum-go">LBM Solver</span>
             </button>
             <button type="button" class="stratum-btn" role="tab" aria-selected="false" data-stratum="runtime">
-              <span class="stratum-name">Personal OS</span>
-              <span class="stratum-builds">Atlas &middot; Berry &middot; Performance Monitor</span>
+              <span class="stratum-name">Local tools</span>
+              <span class="stratum-builds">Atlas, Berry, Performance Monitor</span>
               <span class="stratum-go">Kotlin &amp; Python</span>
             </button>
           </div>
 
           <div class="stack-readout">
-            <span id="stackReadoutText">Interactive financial dossiers, light-theme redesigns at Vaarta, and an 88.8% compressed 3D WebGL room.</span>
-            <a id="stackJumpLink" href="#experience">Read Vaarta &amp; 3D Room</a>
+            <span id="stackReadoutText">Light-theme UI and financial dossiers at Vaarta, plus my 88.8% compressed 3D WebGL room.</span>
+            <a id="stackJumpLink" href="#experience">Go to Experience</a>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- Chapter I: Vaarta (Priority #1) -->
-    <section id="experience" class="band band-surface" data-chapter="Vaarta" data-theme="light" aria-labelledby="experience-heading">
+    <!-- Experience: Vaarta -->
+    <section id="experience" class="band band-surface" data-chapter="Experience" data-theme="light" aria-labelledby="experience-heading">
       <div class="container">
         <p class="chapter-bridge" data-reveal>
-          Right now most of my weekday commits go into startup frontend work at Vaarta, shipping across both their public landing surface and dense financial web views.
+          Most of my weekday commits right now go to Vaarta, where I intern on the frontend across both their public landing site and the web app.
         </p>
 
         <div class="vaarta-grid">
           <div class="vaarta-sidebar" data-reveal>
             <h2 id="experience-heading" class="section-title">Vaarta</h2>
             <p class="vaarta-role">Frontend Developer Intern</p>
-            <p class="vaarta-dates">2026 &ndash; Present &middot; Startup product engineering</p>
+            <p class="vaarta-dates">2026 &ndash; Present</p>
             <p class="section-summary">
-              Practical product work across two repositories via feature branches, scoped commits, and pull-request reviews.
+              I work across two repos here, shipping changes through feature branches, commits, and pull requests.
             </p>
 
             <div>
-              <span class="status-key" style="display: block; margin-bottom: 0.45rem;">Reading depth</span>
-              <div class="depth-toggle-group" id="vaartaDepthToggle" role="group" aria-label="Toggle engineering detail depth">
-                <button type="button" class="depth-btn" data-depth="concise" aria-pressed="true">Overview</button>
-                <button type="button" class="depth-btn" data-depth="detailed" aria-pressed="false">Under the hood</button>
+              <span class="status-key" style="display: block; margin-bottom: 0.45rem;">How much detail</span>
+              <div class="depth-toggle-group" id="vaartaDepthToggle" role="group" aria-label="Switch between short summary and extra notes">
+                <button type="button" class="depth-btn" data-depth="concise" aria-pressed="true">Short version</button>
+                <button type="button" class="depth-btn" data-depth="detailed" aria-pressed="false">More notes</button>
               </div>
             </div>
 
             <p class="closing-meta">
-              Keeping company confidentiality intact: no unreleased screenshots or internal code shared publicly.
+              Out of respect for the team, I don't post internal code or unreleased screenshots here.
             </p>
             <p class="xray-margin-note">
-              X-Ray note: Since I worked on Know More depth toggles inside vaarta-webapp, I built one right here using CSS Grid 0fr to 1fr row interpolation so the layout expands without a sudden snap.
+              X-Ray note: Since I worked on the Know More depth toggles inside vaarta-webapp, I wired a tiny version right here using CSS Grid 0fr to 1fr transitions so it opens cleanly without a jump.
             </p>
           </div>
 
           <div class="vaarta-tracks" data-reveal="stagger" style="--stagger: 1">
             <article class="track-block">
               <div class="track-head">
-                <h3>Landing experience</h3>
+                <h3>Landing site</h3>
                 <span class="track-slug">vaarta-landing</span>
               </div>
               <ul class="track-list">
-                <li>Worked on substantial landing-page redesign and visual refinement across core sections.</li>
-                <li>Built interactive product previews and pointer-driven visual experiences tuned for light-theme clarity.</li>
-                <li>Implemented waitlist page workflows backed by API-based capture endpoints.</li>
-                <li>Refined navigation structure, scroll behaviour, cursor interactions, carousels, and responsive breakpoints.</li>
+                <li>Worked on redesigning the landing page layout, spacing, and visual details.</li>
+                <li>Built interactive product previews and pointer-driven visuals tuned for a light theme.</li>
+                <li>Wired up the waitlist page and its API-backed signup flow.</li>
+                <li>Smoothed out scrolling, cursor behavior, carousels, and mobile layouts across pages.</li>
               </ul>
               <div class="depth-collapse" data-depth-collapse aria-hidden="true">
                 <div class="depth-collapse-inner">
                   <div class="depth-extra">
-                    Engineering focus in pull requests: keeping pointer-driven preview frames smooth on integrated GPUs, preventing scroll-jank inside interactive carousels, and preserving spacing discipline across mobile and desktop viewports.
+                    Most of the tricky PR work here was keeping pointer-driven previews smooth on regular laptop GPUs and stopping carousels from fighting scroll on touchpads and phones.
                   </div>
                 </div>
               </div>
@@ -199,19 +197,19 @@
 
             <article class="track-block">
               <div class="track-head">
-                <h3>Web application</h3>
+                <h3>Web app</h3>
                 <span class="track-slug">vaarta-webapp</span>
               </div>
               <ul class="track-list">
-                <li>Developed interactive concept interfaces for structured financial dossiers.</li>
-                <li>Built evidence exploration flows and Know More depth-toggle interactions so readers can drill from summary into proof.</li>
-                <li>Implemented and refined heatmap visualization and interactive inspection patterns.</li>
-                <li>Improved feed filtering, visual hierarchy, and layout polish across dense analytical screens.</li>
+                <li>Built interactive concept screens for reading through financial dossiers.</li>
+                <li>Worked on evidence inspection flows and the Know More depth toggles.</li>
+                <li>Built and tweaked heatmap visuals and how you interact with them.</li>
+                <li>Cleaned up feed filtering and layout organization on data-heavy views.</li>
               </ul>
               <div class="depth-collapse" data-depth-collapse aria-hidden="true">
                 <div class="depth-collapse-inner">
                   <div class="depth-extra">
-                    Core design problem: dense analytical tools easily turn noisy. Progressive disclosure lets someone scan a verdict in two seconds while still inspecting the underlying evidence on click.
+                    Dense financial views get overwhelming fast. Letting people skim the summary first and open deeper evidence only when they click keeps the screen usable.
                   </div>
                 </div>
               </div>
@@ -221,7 +219,7 @@
       </div>
     </section>
 
-    <!-- Chapter II: 3D Room in Your Browser — Full-Stage Dark Slate Chapter -->
+    <!-- 3D Room in Your Browser -->
     <section id="proj-room3d" class="band field-dark" data-chapter="3D Room" data-theme="dark" aria-labelledby="room3d-heading">
       <div class="container diorama-stage">
         <div class="diorama-top" data-reveal>
@@ -229,95 +227,95 @@
             <h2 id="room3d-heading" class="section-title">3D Room in Your Browser</h2>
           </div>
           <p class="section-summary">
-            Before Vaarta, I wanted to see how far a plain browser tab could stretch before choking on geometry, so I built my desk as a first-person Three.js room with a working simulated desktop inside it.
+            Before Vaarta, I wanted to see how far I could push a plain browser tab before it choked on 3D geometry, so I rebuilt my desk as a first-person Three.js room with a tiny working desktop OS inside it.
           </p>
         </div>
 
         <figure class="diorama-hero-frame diorama-drift" data-shutter>
-          <img src="assets/images/projects/room3d-scene.jpg" alt="Isometric 3D architectural cutaway diorama of an engineering workstation with a curved monitor displaying an aerodynamic mesh, a tracked robot chassis on a cutting mat, and an oscilloscope on dark slate" width="1152" height="864" loading="lazy">
+          <img src="assets/images/projects/room3d-scene.jpg" alt="Isometric 3D diorama of an engineering desk with a curved monitor showing an airfoil mesh, a tracked rover chassis on a cutting mat, and an oscilloscope" width="1152" height="864" loading="lazy">
         </figure>
 
         <div class="diorama-footer-grid" data-reveal>
           <div class="case-prose">
             <p>
-              Walk around in first person, toggle desk lighting and hardware models, and drag or resize JAIJITESH.OS windows hosting embedded WindSim, Berry, and robotics demonstrations with Web Audio feedback.
+              You can walk around the room in first person, flip desk lights, inspect hardware models, and drag or resize JAIJITESH.OS windows running embedded WindSim, Berry, and robotics demos with Web Audio sound effects.
             </p>
             <p class="figure-caption" style="margin-top: 0;">
-              <span>JavaScript &middot; Three.js &middot; WebGL &middot; GSAP &middot; Draco compression &middot; Web Audio API &middot; Playwright</span>
+              <span>JavaScript, Three.js, WebGL, GSAP, Draco compression, Web Audio API, Playwright</span>
             </p>
             <p class="xray-margin-note">
-              X-Ray note: Draco geometry compression and texture trimming cut asset weight by 88.8%. The original unoptimized build nearly turned my laptop fan into a wind tunnel of its own.
+              X-Ray note: Draco geometry compression and texture trimming knocked asset size down by 88.8%. The first unoptimized version made my laptop fan sound like a leaf blower.
             </p>
           </div>
 
           <div class="metric-pair">
             <div>
               <div class="metric-stat-num" data-roll="88.8%">88.8%</div>
-              <p class="metric-stat-label">Documented 3D asset file-size reduction via targeted Draco geometry and texture optimization.</p>
+              <p class="metric-stat-label">Smaller 3D assets after Draco geometry compression and texture cleanup.</p>
             </div>
             <div>
               <div class="metric-stat-num" data-roll="37 checks">37 checks</div>
-              <p class="metric-stat-label">Automated Playwright verification suite covering windows, scene states, and interactions.</p>
+              <p class="metric-stat-label">Playwright tests verifying windows, room states, and interactions automatically.</p>
             </div>
           </div>
 
           <div class="diorama-cta-col">
             <a href="https://berrf35.github.io/3d-room-in-your-browser/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              Open live 3D room
+              Try the live 3D room
             </a>
             <a href="https://github.com/BerrF35/3d-room-in-your-browser" target="_blank" rel="noopener noreferrer" class="text-link">
-              View source on GitHub
+              Read the code on GitHub
             </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter III: AutoBot (Priority #2) — Hardware Story + 12-Layer Stack + Live Mini PID Tuner -->
+    <!-- AutoBot -->
     <section id="proj-autobot" class="band" data-chapter="AutoBot" data-theme="light" aria-labelledby="autobot-heading">
       <div class="container">
         <p class="chapter-bridge" data-reveal>
-          A browser room forgives bad math. A tracked chassis on a real dorm floor does not: loose wiring, battery sag, or a starved task shows up immediately in how it moves.
+          A browser scene forgives sloppy math. A tracked rover on my dorm floor doesn't: loose wires, battery sag, or a starved loop shows up the second it starts rolling.
         </p>
 
         <div class="autobot-intro">
           <div class="case-copy" data-reveal>
             <h2 id="autobot-heading" class="section-title">AutoBot</h2>
-            <p class="case-subtitle">Tracked autonomous robotics platform &middot; Hardware &amp; firmware engineering</p>
+            <p class="case-subtitle">Tracked autonomous robot on an ESP32</p>
             <div class="case-prose">
               <p>
-                Built around an ESP32-WROOM-32 running FreeRTOS, AutoBot is structured as a real hardware-and-firmware architecture rather than a remote-controlled toy.
+                I built AutoBot on an ESP32-WROOM-32 running FreeRTOS because I didn't want just another phone-controlled RC tank. I wanted proper firmware I could actually reason about and extend.
               </p>
               <p>
-                Quadrature optical encoders, a QMI8658 six-axis IMU, and an INA219 power sensor feed closed-loop PID motor control, trajectory profiling, autonomous waypoint navigation, and a browser telemetry HUD over WebSockets.
+                Optical quadrature encoders, a QMI8658 six-axis IMU, and an INA219 power monitor feed into closed-loop PID motor control, trajectory profiling, autonomous waypoint navigation, and a browser telemetry HUD over WebSockets.
               </p>
             </div>
             <div class="hero-actions" style="padding-top: 0;">
               <a href="https://github.com/BerrF35/AutoBot" target="_blank" rel="noopener noreferrer" class="text-link">
-                Read AutoBot source on GitHub
+                See AutoBot on GitHub
               </a>
             </div>
             <p class="xray-margin-note">
-              X-Ray note: Twelve layers sounds over-engineered until a Wi-Fi packet burst starves your motor PID loop and your rover tries to climb a hostel chair.
+              X-Ray note: Twelve layers sounds like overkill until a Wi-Fi burst stalls your motor loop and the rover decides to climb a hostel chair.
             </p>
           </div>
 
           <figure class="hero-figure" data-shutter>
             <div class="media-frame">
-              <img src="assets/images/projects/autobot-plate.jpg" alt="Studio hardware photograph of matte charcoal tracked autonomous robotics chassis with exposed ESP32 PCB, optical encoders, and machined aluminum sprockets" width="1152" height="864" loading="lazy">
+              <img src="assets/images/projects/autobot-plate.jpg" alt="Studio photo of a dark tracked robotics chassis with exposed ESP32 board, optical encoders, and machined aluminum sprockets" width="1152" height="864" loading="lazy">
             </div>
             <figcaption class="figure-caption">
-              <span><strong>Tracked chassis study</strong> &middot; ESP32-WROOM-32, FreeRTOS, QMI8658 IMU, INA219</span>
-              <span>12 documented layers</span>
+              <span><strong>Tracked chassis:</strong> ESP32-WROOM-32, FreeRTOS, QMI8658 IMU, INA219</span>
+              <span>12 firmware layers</span>
             </figcaption>
           </figure>
         </div>
 
-        <!-- Visual 4-Tier / 12-Layer Firmware Architecture + Interactive PID Step Tuner -->
-        <div class="autobot-stack-ui" id="autobotExplorer" data-reveal aria-label="AutoBot twelve-layer firmware architecture and PID tuner">
+        <!-- 12-layer stack explorer + interactive PID tuner -->
+        <div class="autobot-stack-ui" id="autobotExplorer" data-reveal aria-label="AutoBot twelve-layer firmware map and PID tuner">
           <div class="stack-tiers" role="tablist" aria-label="AutoBot twelve firmware layers">
             <div class="tier-row">
-              <span class="tier-name">Top tier &middot; Failsafe &amp; autonomy arbitration</span>
+              <span class="tier-name">Top tier: safety and autonomy</span>
               <div class="tier-blocks">
                 <button type="button" class="layer-chip" role="tab" aria-selected="false" data-layer="11">Safety supervision</button>
                 <button type="button" class="layer-chip" role="tab" aria-selected="false" data-layer="4">Behaviour arbitration</button>
@@ -326,7 +324,7 @@
             </div>
 
             <div class="tier-row">
-              <span class="tier-name">Navigation tier &middot; Pathing &amp; state estimation</span>
+              <span class="tier-name">Navigation: pathing and state</span>
               <div class="tier-blocks">
                 <button type="button" class="layer-chip" role="tab" aria-selected="false" data-layer="6">Waypoint planning</button>
                 <button type="button" class="layer-chip" role="tab" aria-selected="false" data-layer="2">Navigation and odometry</button>
@@ -335,7 +333,7 @@
             </div>
 
             <div class="tier-row">
-              <span class="tier-name">Control &amp; link tier &middot; Motion &amp; telemetry</span>
+              <span class="tier-name">Control and link: motion and telemetry</span>
               <div class="tier-blocks">
                 <button type="button" class="layer-chip" role="tab" aria-selected="false" data-layer="1">Motion and PID control</button>
                 <button type="button" class="layer-chip" role="tab" aria-selected="false" data-layer="8">WebSocket communication</button>
@@ -344,7 +342,7 @@
             </div>
 
             <div class="tier-row">
-              <span class="tier-name">Silicon foundation &middot; ESP32 &amp; FreeRTOS</span>
+              <span class="tier-name">Base: ESP32 and FreeRTOS</span>
               <div class="tier-blocks">
                 <button type="button" class="layer-chip" role="tab" aria-selected="false" data-layer="10">Task scheduling</button>
                 <button type="button" class="layer-chip" role="tab" aria-selected="false" data-layer="7">Persistent configuration</button>
@@ -355,20 +353,20 @@
 
           <div class="layer-right-col">
             <div class="layer-inspector" role="tabpanel" id="autobotLayerPanel" aria-live="polite">
-              <span class="inspector-meta" id="archLayerGroup">Silicon foundation &middot; Layer 1 of 12</span>
+              <span class="inspector-meta" id="archLayerGroup">Base layer, 1 of 12</span>
               <h3 class="inspector-title" id="archLayerTitle">Hardware abstraction</h3>
               <p class="inspector-body" id="archLayerBody">
-                Isolates ESP32-WROOM-32 pin mappings, motor driver PWM channels, I2C peripherals, and quadrature encoder interrupts behind clean C++ interfaces so upper control and autonomy layers stay modular and testable.
+                Keeps ESP32 pinouts, motor PWM channels, I2C devices, and encoder interrupts behind plain C++ interfaces. That way I can swap wiring or hardware without rewriting the navigation code above it.
               </p>
               <p class="inspector-hw" id="archLayerHw">
-                Boundary: Motor H-bridge PWM, optical quadrature encoders, QMI8658 6-axis IMU, INA219 power bus.
+                Touches: Motor H-bridge PWM, optical quadrature encoders, QMI8658 IMU, INA219 power bus.
               </p>
             </div>
 
-            <!-- Witty Interactive Closed-Loop PID Step-Response Playground -->
-            <div class="pid-tuner" data-ui aria-label="Interactive PID control step-response visualizer">
+            <!-- Interactive PID step response playground -->
+            <div class="pid-tuner" data-ui aria-label="Interactive PID step response visualizer">
               <div class="pid-tuner-head">
-                <strong>Closed-loop PID step response</strong>
+                <strong>PID step response toy</strong>
                 <span class="pid-status" id="pidStatusText">Critically damped</span>
               </div>
               <canvas id="pidCanvas" width="420" height="108" aria-label="Simulated PID step response curve"></canvas>
@@ -389,7 +387,7 @@
                 </label>
               </div>
               <p class="pid-quip" id="pidQuip">
-                Illustrative control curve: drag Kp past 4.0 with low Kd to see why early floor runs needed a safety kill switch.
+                Quick toy curve: push Kp past 4.0 with low Kd to see why my first floor tests needed a kill switch.
               </p>
             </div>
           </div>
@@ -397,54 +395,54 @@
       </div>
     </section>
 
-    <!-- Chapter IV: WindSim (Priority #3) — Deep Slate Wind Tunnel + Drag-to-Pitch Interactive Lab -->
+    <!-- WindSim -->
     <section id="proj-windsim" class="band field-dark" data-chapter="WindSim" data-theme="dark" aria-labelledby="windsim-heading">
       <div class="container windsim-layout">
         <p class="chapter-bridge" data-reveal>
-          Once you get comfortable with rigid-body kinematics on tracks, the next temptation is continuous physics: computing how moving air bends around an airfoil inside a browser tab.
+          After messing with rigid-body motion on tracks, I got pulled into fluid physics and wanted to see how much aerodynamics I could simulate right inside a browser tab.
         </p>
 
         <div class="windsim-top">
           <div class="case-copy" data-reveal>
             <h2 id="windsim-heading" class="section-title">WindSim</h2>
-            <p class="case-subtitle">Browser-native aerodynamics &amp; computational fluid dynamics</p>
+            <p class="case-subtitle">Browser aerodynamics sandbox and CFD lab</p>
             <div class="case-prose">
               <p>
-                Split into two focused computational surfaces: a reduced-order 3D wind sandbox for aerodynamic forces, lift, drag, rotation, contact, and experimental telemetry, alongside a CFD laboratory with voxelised geometry, boundary conditions, a deterministic CPU-reference D3Q19 Lattice Boltzmann solver, and post-processing visualization.
+                I split WindSim into two parts: a reduced-order 3D wind sandbox where you watch lift, drag, rotation, contact, and telemetry play out live, and a CFD lab with voxelised geometry, boundary conditions, a CPU-reference D3Q19 Lattice Boltzmann solver, and post-processing plots.
               </p>
             </div>
             <div class="transparency-note">
-              <strong>Solver status:</strong> The CFD laboratory's full WebGPU computation backend is not yet implemented. WebGPU currently handles visualization and capability routing while Lattice Boltzmann steps execute on the CPU D3Q19 reference solver.
+              <strong>Honest caveat:</strong> The CFD lab's full WebGPU compute backend isn't built yet. Right now WebGPU handles visualization and capability routing while the Lattice Boltzmann solver runs on the CPU D3Q19 reference path.
             </div>
             <div class="hero-actions" style="padding-top: 0;">
               <a href="https://berrf35.github.io/Windsim/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                Open live WindSim
+                Try live WindSim
               </a>
               <a href="https://github.com/BerrF35/Windsim" target="_blank" rel="noopener noreferrer" class="text-link">
-                View WindSim repository
+                See WindSim on GitHub
               </a>
             </div>
             <p class="xray-margin-note">
-              X-Ray note: You can grab and drag vertically anywhere inside the wind tunnel canvas below to pitch the airfoil by hand instead of using the sliders.
+              X-Ray note: You can grab and drag straight up or down on the wind tunnel canvas below to pitch the wing by hand instead of touching the sliders.
             </p>
           </div>
 
           <figure class="hero-figure" data-shutter>
             <div class="media-frame">
-              <img src="assets/images/projects/windsim-plate.jpg" alt="Wind-tunnel documentary visualization of laminar flow filaments curving over a brushed aluminum airfoil inside a dark slate test section" width="1152" height="864" loading="lazy">
+              <img src="assets/images/projects/windsim-plate.jpg" alt="Wind-tunnel study showing laminar flow filaments curving over a brushed aluminum airfoil on dark slate" width="1152" height="864" loading="lazy">
             </div>
             <figcaption class="figure-caption">
-              <span><strong>Aerodynamic flow study</strong> &middot; JavaScript, Three.js, WebGL, LBM D2Q9 &amp; D3Q19</span>
+              <span><strong>Airflow study:</strong> JavaScript, Three.js, WebGL, LBM D2Q9 and D3Q19</span>
             </figcaption>
           </figure>
         </div>
 
-        <!-- Drag-to-Pitch Interactive Dual-Airfoil Wind Tunnel -->
-        <div class="instrument-box" data-ui data-reveal aria-label="Interactive reduced-order airfoil lab">
+        <!-- Drag-to-pitch airfoil sandbox -->
+        <div class="instrument-box" data-ui data-reveal aria-label="Interactive 2D airfoil tunnel">
           <div class="instrument-bar">
             <div class="instrument-bar-left">
-              <span class="instrument-title">Drag on the tunnel to pitch the wing</span>
-              <div class="profile-switch" role="group" aria-label="Airfoil profile">
+              <span class="instrument-title">Drag inside the tunnel to pitch the wing</span>
+              <div class="profile-switch" role="group" aria-label="Airfoil shape">
                 <button type="button" class="profile-btn" data-profile="2412" aria-pressed="true">NACA 2412 Cambered</button>
                 <button type="button" class="profile-btn" data-profile="0012" aria-pressed="false">NACA 0012 Symmetric</button>
               </div>
@@ -453,7 +451,7 @@
           </div>
 
           <div class="instrument-canvas-wrap" id="windsimCanvasWrap">
-            <canvas id="windsimLabCanvas" width="1120" height="270" aria-label="Interactive drag-to-pitch laminar flow plot around selected NACA airfoil profile"></canvas>
+            <canvas id="windsimLabCanvas" width="1120" height="270" aria-label="Interactive laminar flow plot around the selected NACA airfoil"></canvas>
           </div>
 
           <div class="instrument-controls">
@@ -467,7 +465,7 @@
 
             <label class="slider-field">
               <span class="slider-label-row">
-                <span>Freestream airspeed</span>
+                <span>Airspeed</span>
                 <span class="slider-value" id="speedOutput">22 m&middot;s&#8315;&sup1;</span>
               </span>
               <input type="range" id="speedSlider" class="instrument-range" min="8" max="45" step="1" value="22">
@@ -487,51 +485,51 @@
                 <span class="readout-val" id="ldReadout">16.2</span>
               </div>
               <div class="readout-metric">
-                <span class="readout-label">Regime</span>
+                <span class="readout-label">Flow</span>
                 <span class="readout-val" id="regimeReadout">Attached</span>
               </div>
             </div>
           </div>
 
           <p class="figure-caption" style="margin-top: 0;">
-            <span>Illustrative 2D thin-airfoil model with pressure-vector overlay. Full 3D wind sandbox and voxelised D3Q19 CFD laboratory live in the repository and live deployment.</span>
+            <span>This is a simplified 2D thin-airfoil sketch for the page. The full 3D sandbox and voxelised D3Q19 CFD lab are in the live site and repo above.</span>
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Chapter V: Private Personal Systems (Atlas, Berry, Performance Monitor, SpeakSafe) -->
-    <section id="systems" class="band" data-chapter="Personal Systems" data-theme="light" aria-labelledby="atlas-heading">
+    <!-- Local-first personal tools: Atlas, Berry, Performance Monitor, SpeakSafe -->
+    <section id="systems" class="band" data-chapter="Local tools" data-theme="light" aria-labelledby="atlas-heading">
       <div class="container">
         <p class="chapter-bridge" data-reveal>
-          I apply the same skepticism of black boxes to the daily tools on my phone and laptop: keep data local, surface hardware limits honestly, and let the user export everything.
+          I bring the same habit to the everyday tools on my phone and laptop: keep my data local, admit when a hardware sensor is missing, and make everything easy to export.
         </p>
 
-        <!-- Atlas (Priority #4) -->
+        <!-- Atlas -->
         <article id="proj-atlas" class="atlas-feature">
           <figure class="hero-figure" data-shutter>
             <div class="media-frame">
-              <img src="assets/images/projects/atlas-plate.jpg" alt="Overhead Swiss topographic relief map print on pale frost paper with a single deep-teal tracked route and three dark-slate waypoint pins" width="1152" height="864" loading="lazy">
+              <img src="assets/images/projects/atlas-plate.jpg" alt="Overhead topographic map print on pale paper with a single teal tracked route and three dark pins" width="1152" height="864" loading="lazy">
             </div>
             <figcaption class="figure-caption">
-              <span><strong>Cartographic study</strong> &middot; Kotlin, Jetpack Compose, Room SQLite, MapLibre</span>
+              <span><strong>Route map study:</strong> Kotlin, Jetpack Compose, Room SQLite, MapLibre</span>
             </figcaption>
           </figure>
 
           <div class="case-copy" data-reveal>
             <h2 id="atlas-heading" class="section-title">Atlas</h2>
-            <p class="case-subtitle">Private Android personal geographic memory &amp; movement tracking</p>
+            <p class="case-subtitle">My private Android location log</p>
             <div class="case-prose">
               <p>
-                A native Android app in Kotlin and Jetpack Compose built to passively record movement, segment raw fixes into reconstructed journeys, and keep an editable geographic history strictly on-device.
+                I wanted a record of everywhere I've walked and travelled without handing my location history to a cloud service, so I'm building Atlas in Kotlin and Jetpack Compose.
               </p>
               <p>
-                Foreground services adapt location and sensor sampling with transparent interruption diagnostics, rendering private routes on MapLibre and exporting cleanly to GPX, GeoJSON, and CSV.
+                A foreground service adjusts GPS and sensor polling as I move and logs any tracking drops honestly. It splits raw fixes into clean trips, draws them on MapLibre, and exports everything to GPX, GeoJSON, or CSV.
               </p>
             </div>
 
-            <!-- Interactive SVG Trajectory Highlight Strip -->
-            <div class="atlas-journey-strip" id="atlasStrip" data-ui aria-label="Atlas journey reconstruction workflow">
+            <!-- Interactive SVG route stages -->
+            <div class="atlas-journey-strip" id="atlasStrip" data-ui aria-label="How Atlas turns GPS fixes into a route">
               <svg class="atlas-route-svg" viewBox="0 0 420 52" aria-hidden="true">
                 <path class="atlas-route-leg is-active" data-leg="capture" d="M 16 36 C 48 36, 72 16, 112 22"/>
                 <path class="atlas-route-leg" data-leg="classify" d="M 112 22 C 154 28, 174 38, 214 26"/>
@@ -543,232 +541,232 @@
                 <circle cx="316" cy="32" r="4" fill="#1f3038"/>
                 <circle cx="404" cy="18" r="4" fill="#0d7480"/>
               </svg>
-              <div class="journey-segments" role="tablist" aria-label="Atlas workflow stages">
+              <div class="journey-segments" role="tablist" aria-label="Atlas stages">
                 <button type="button" class="segment-btn" role="tab" aria-selected="true" data-seg="capture">Capture</button>
                 <button type="button" class="segment-btn" role="tab" aria-selected="false" data-seg="classify">Classify</button>
                 <button type="button" class="segment-btn" role="tab" aria-selected="false" data-seg="map">MapLibre</button>
                 <button type="button" class="segment-btn" role="tab" aria-selected="false" data-seg="export">Export</button>
               </div>
               <p id="atlasSegText" class="journey-detail" aria-live="polite">
-                Background foreground service adapts GPS and inertial sensor sampling rates to battery and movement state while logging tracking interruptions transparently.
+                A background foreground service adjusts GPS and motion polling to save battery, and explicitly logs whenever Android pauses or interrupts tracking.
               </p>
             </div>
 
             <div class="hero-actions" style="padding-top: 0;">
               <a href="https://github.com/BerrF35/Atlas" target="_blank" rel="noopener noreferrer" class="text-link">
-                Read Atlas source on GitHub
+                See Atlas on GitHub
               </a>
             </div>
             <p class="xray-margin-note">
-              X-Ray note: No cloud sync, no silent location upload. Just SQLite, Coroutines, Flow, MapLibre, and my own walking paths around Vellore.
+              X-Ray note: No cloud sync and no background upload. Just SQLite, Coroutines, Flow, MapLibre, and my own walks around Vellore.
             </p>
           </div>
         </article>
 
-        <!-- Berry & Performance Monitor — Live Interactive Systems Artifacts -->
+        <!-- Berry & Performance Monitor -->
         <div class="desktop-systems-grid">
           <article id="proj-berry" class="system-workbench" data-reveal>
             <h3>Berry</h3>
-            <p class="system-role">Local-first desktop AI agent runtime &middot; Python &amp; FastAPI</p>
+            <p class="system-role">Local-first desktop AI agent in Python and FastAPI</p>
             <p>
-              Connects language-model reasoning directly to desktop execution through a central orchestration runtime, modular skills, persistent local memory with document retrieval, voice interaction, and a dedicated browser automation relay.
+              Berry is my desktop agent that hooks language models into my own machine. It handles terminal commands, local files, modular skills, persistent local memory with document search, voice input, and browser control through a dedicated relay.
             </p>
 
-            <div class="workbench-controls" id="berryControls" role="tablist" aria-label="Berry runtime workflows">
-              <button type="button" class="wb-tab" role="tab" aria-selected="true" data-berry="shell">OS &amp; file task</button>
+            <div class="workbench-controls" id="berryControls" role="tablist" aria-label="Berry workflows">
+              <button type="button" class="wb-tab" role="tab" aria-selected="true" data-berry="shell">Shell &amp; files</button>
               <button type="button" class="wb-tab" role="tab" aria-selected="false" data-berry="browser">Browser relay</button>
               <button type="button" class="wb-tab" role="tab" aria-selected="false" data-berry="memory">Local memory</button>
             </div>
 
             <div class="berry-pipeline" id="berryPipeline" data-ui aria-live="polite">
               <div class="pipeline-step">
-                <span class="pipeline-stage">Orchestrator</span>
-                <span class="pipeline-desc" id="berryStep1">Receives task session in local FastAPI runtime and loads scoped workspace permissions.</span>
+                <span class="pipeline-stage">Runtime</span>
+                <span class="pipeline-desc" id="berryStep1">Starts the task inside the local FastAPI runtime with scoped access to my workspace.</span>
               </div>
               <div class="pipeline-step">
-                <span class="pipeline-stage">Skill &amp; tool</span>
-                <span class="pipeline-desc" id="berryStep2">Runs local terminal and filesystem commands with deterministic stdout and stderr capture.</span>
+                <span class="pipeline-stage">Skill</span>
+                <span class="pipeline-desc" id="berryStep2">Runs local shell and filesystem commands and captures stdout and stderr cleanly.</span>
               </div>
               <div class="pipeline-step">
-                <span class="pipeline-stage">Model routing</span>
-                <span class="pipeline-desc" id="berryStep3">Local-first orchestration with configurable local or external intelligence providers.</span>
+                <span class="pipeline-stage">Model</span>
+                <span class="pipeline-desc" id="berryStep3">Keeps memory and execution local-first, while letting me plug in external model APIs whenever I want.</span>
               </div>
             </div>
 
             <p class="closing-meta" style="padding-top: 0;">
-              Local-first rather than strictly offline: memory and execution stay on-machine while external model providers can be connected when configured.
+              It's local-first, not strictly offline: memory and tools stay on my machine, and I can point it at external model providers when configured.
             </p>
             <div>
               <a href="https://github.com/BerrF35/Berry" target="_blank" rel="noopener noreferrer" class="text-link">
-                View Berry on GitHub
+                See Berry on GitHub
               </a>
             </div>
           </article>
 
           <article id="proj-perfmon" class="system-workbench" data-reveal="stagger" style="--stagger: 1">
             <h3>Performance Monitor</h3>
-            <p class="system-role">Windows hardware telemetry &middot; Electron, React, TypeScript</p>
+            <p class="system-role">Windows hardware monitor in Electron, React, TypeScript</p>
             <p>
-              Real-time Windows desktop telemetry dashboard tracking CPU, GPU, memory, storage, network activity, power, thermals, and processes with Zustand state management and Recharts visualizations.
+              I built a Windows desktop monitor to watch CPU, GPU, memory, storage, network, power, thermals, and running processes in one clean view, wired up with Zustand and Recharts.
             </p>
 
-            <div class="workbench-controls" id="perfmonControls" role="group" aria-label="Telemetry source mode">
+            <div class="workbench-controls" id="perfmonControls" role="group" aria-label="Switch between native and fallback telemetry">
               <button type="button" class="wb-tab" data-mode="native" aria-pressed="true">Native WMI &amp; CIM</button>
-              <button type="button" class="wb-tab" data-mode="fallback" aria-pressed="false">Estimated fallback</button>
+              <button type="button" class="wb-tab" data-mode="fallback" aria-pressed="false">Fallback mode</button>
             </div>
 
             <div class="perfmon-stage" data-ui>
-              <canvas id="perfmonCanvas" width="480" height="120" aria-label="Illustrative telemetry signal trace for Performance Monitor"></canvas>
+              <canvas id="perfmonCanvas" width="480" height="120" aria-label="Sample signal trace for Performance Monitor"></canvas>
               <div class="perfmon-metrics">
                 <div class="perfmon-cell">
                   <span class="perfmon-key">CPU package</span>
                   <span class="perfmon-val" id="pmCpu">34%</span>
                 </div>
                 <div class="perfmon-cell">
-                  <span class="perfmon-key">Memory load</span>
+                  <span class="perfmon-key">Memory</span>
                   <span class="perfmon-val" id="pmMem">11.4 GB</span>
                 </div>
                 <div class="perfmon-cell">
-                  <span class="perfmon-key">Thermal sensor</span>
+                  <span class="perfmon-key">Thermals</span>
                   <span class="perfmon-val" id="pmTemp">58&deg;C</span>
                 </div>
               </div>
               <p class="perfmon-source-note" id="pmSourceNote">
-                Illustrative preview: reads Windows WMI and CIM counters directly where exposed by host hardware.
+                Sample view: pulls Windows WMI and CIM counters directly whenever the machine exposes them.
               </p>
             </div>
 
             <div>
               <a href="https://github.com/BerrF35/Performance-Monitor" target="_blank" rel="noopener noreferrer" class="text-link">
-                View Performance Monitor on GitHub
+                See Performance Monitor on GitHub
               </a>
             </div>
             <p class="xray-margin-note">
-              X-Ray note: Many laptops lock thermal registers behind vendor ACPI drivers. Switching to Fallback shows how the app marks estimated signals instead of lying with fake decimal precision.
+              X-Ray note: Plenty of laptops lock thermal sensors behind vendor ACPI drivers. Switching to Fallback shows how I mark estimated numbers instead of faking precision.
             </p>
           </article>
         </div>
 
         <aside class="experiments-footnote" data-reveal>
-          <h3>Additional experiments</h3>
+          <h3>Other experiments</h3>
           <div class="case-copy" style="gap: 0.75rem;">
             <p>
-              <strong>SpeakSafe</strong> explores AI-generated speech detection through acoustic feature extraction, machine learning classification, and spectrogram visualization. Alongside public work on GitHub, private research prototypes explore local multimodal analysis of satellite imagery with specialized vision models.
+              I also built <strong>SpeakSafe</strong> to experiment with spotting AI-generated speech using acoustic features, ML classifiers, and spectrograms. Outside my public GitHub, I've been tinkering privately with running specialist vision models locally on satellite imagery.
             </p>
             <div class="hero-actions" style="padding-top: 0;">
-              <a href="https://berrf35.github.io/speaksafe/" target="_blank" rel="noopener noreferrer" class="text-link">Open live SpeakSafe</a>
-              <a href="https://github.com/BerrF35/speaksafe" target="_blank" rel="noopener noreferrer" class="text-link">SpeakSafe repository</a>
+              <a href="https://berrf35.github.io/speaksafe/" target="_blank" rel="noopener noreferrer" class="text-link">Try live SpeakSafe</a>
+              <a href="https://github.com/BerrF35/speaksafe" target="_blank" rel="noopener noreferrer" class="text-link">SpeakSafe on GitHub</a>
             </div>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- Chapter VI: Recognition (Priority #6) -->
+    <!-- ImpactX 3.0 Hackathon -->
     <section id="recognition" class="band band-surface" data-chapter="ImpactX 3.0" data-theme="light" aria-labelledby="recognition-heading">
       <div class="container">
         <p class="chapter-bridge" data-reveal>
-          Independent projects reward patience. A timed hackathon asks whether your hardware and backend actually survive a weekend deadline.
+          Solo projects give you time to tinker. A weekend hackathon tells you pretty fast whether your hardware and backend actually hold together under a clock.
         </p>
 
         <article class="recognition-grid">
           <figure class="hero-figure" data-shutter>
             <div class="media-frame">
-              <img src="assets/images/projects/farmassist-plate.jpg" alt="Studio hardware photograph of a Raspberry Pi board inside a matte slate enclosure with articulated optical camera module inspecting fresh crop leaves" width="1152" height="864" loading="lazy">
+              <img src="assets/images/projects/farmassist-plate.jpg" alt="Studio photo of a Raspberry Pi in a matte slate case with an articulated camera looking at fresh green crop leaves" width="1152" height="864" loading="lazy">
             </div>
             <figcaption class="figure-caption">
-              <span><strong>FarmAssist AI</strong> &middot; Raspberry Pi edge diagnostics &amp; WebSocket telemetry</span>
+              <span><strong>FarmAssist AI:</strong> Raspberry Pi camera diagnostics and WebSocket backend</span>
             </figcaption>
           </figure>
 
           <div class="case-copy" data-reveal>
             <h2 id="recognition-heading" class="section-title">ImpactX 3.0 Hackathon</h2>
-            <p class="recognition-award">Third Place Overall &middot; 2026 &middot; FarmAssist AI</p>
+            <p class="recognition-award">Third Place Overall (2026) with FarmAssist AI</p>
             <div class="case-prose">
               <p>
-                Built FarmAssist AI, an agricultural monitoring solution combining on-device camera diagnostics with live telemetry. My ownership focused on the backend communication layer and Raspberry Pi edge execution pipeline.
+                We built FarmAssist AI for crop health checks using a camera mounted on a Raspberry Pi, and ended up taking Third Place Overall. I handled the backend WebSocket plumbing and got the image diagnostics running right on the Pi.
               </p>
             </div>
             <div class="hero-actions" style="padding-top: 0;">
               <a href="https://github.com/BerrF35/FarmAssist" target="_blank" rel="noopener noreferrer" class="text-link">
-                Read FarmAssist source on GitHub
+                See FarmAssist on GitHub
               </a>
             </div>
             <p class="xray-margin-note">
-              X-Ray note: Universal rule of hardware hackathons: a Raspberry Pi camera ribbon cable will always choose 3:00 AM to unseat itself by one millimeter.
+              X-Ray note: Iron law of hardware hackathons: a Raspberry Pi camera ribbon cable will always wait until 3:00 AM to slip out by one millimeter.
             </p>
           </div>
         </article>
 
-        <div class="edge-pipeline" aria-label="FarmAssist AI hardware-to-backend pipeline">
+        <div class="edge-pipeline" aria-label="How FarmAssist AI moves data from camera to screen">
           <div class="edge-node" data-reveal="stagger" style="--stagger: 0">
-            <span class="edge-node-title">Optical capture</span>
-            <span class="edge-node-desc">Camera module captures crop leaf imagery directly on the edge unit.</span>
+            <span class="edge-node-title">Camera capture</span>
+            <span class="edge-node-desc">The Pi camera grabs leaf frames right at the bench or field unit.</span>
           </div>
           <div class="edge-node" data-reveal="stagger" style="--stagger: 1">
-            <span class="edge-node-title">Raspberry Pi inference</span>
-            <span class="edge-node-desc">Runs edge image diagnostics locally without waiting on heavy cloud round-trips.</span>
+            <span class="edge-node-title">On-device Pi check</span>
+            <span class="edge-node-desc">Runs image diagnostics on the Raspberry Pi instead of waiting on heavy cloud uploads.</span>
           </div>
           <div class="edge-node" data-reveal="stagger" style="--stagger: 2">
-            <span class="edge-node-title">WebSocket telemetry</span>
-            <span class="edge-node-desc">Streams structured diagnostic state and device metrics through the backend layer.</span>
+            <span class="edge-node-title">WebSocket stream</span>
+            <span class="edge-node-desc">Pushes diagnostic results and device telemetry cleanly through the backend I wrote.</span>
           </div>
           <div class="edge-node" data-reveal="stagger" style="--stagger: 3">
-            <span class="edge-node-title">Monitoring surface</span>
-            <span class="edge-node-desc">Presents actionable agricultural health signals to the operator interface.</span>
+            <span class="edge-node-title">Live view</span>
+            <span class="edge-node-desc">Shows crop health results and live device status straight in the UI.</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Epilogue: How I Work, VIT Vellore, Timeline & Availability -->
-    <section id="about" class="band" data-chapter="Background" data-theme="light" aria-labelledby="about-heading">
+    <!-- Background, VIT Vellore, What I work with -->
+    <section id="about" class="band" data-chapter="About" data-theme="light" aria-labelledby="about-heading">
       <div class="container">
         <div class="about-grid">
           <div class="letter-block" data-reveal>
-            <h2 id="about-heading" class="section-title">How I work</h2>
+            <h2 id="about-heading" class="section-title">How I tend to work</h2>
             <p class="letter-lead">
-              Understand the mechanics underneath, make boundaries explicit, test what you ship, and admit what is still unfinished.
+              Open the black box, keep the pieces modular, test what I actually ship, and be upfront about what's still half-finished.
             </p>
             <p>
-              Whether I am refining a light-theme financial dossier at Vaarta, isolating motor PWM drivers from safety supervision on an ESP32, or checking why a D3Q19 lattice grid diverges, the habit stays the same: peel back abstractions until the machine makes sense end to end.
+              Whether I'm refining a light-theme screen at Vaarta, separating motor PWM from failsafe checks on an ESP32, or figuring out why a D3Q19 fluid grid blew up, I learn best by tracing how the whole thing works from top to bottom.
             </p>
 
             <div class="education-block">
-              <h3>Vellore Institute of Technology, Vellore Campus</h3>
-              <p class="education-degree">Bachelor of Technology in Information Technology</p>
-              <p class="education-meta">2025 intake &middot; Expected graduation: 2029 &middot; Fourth semester</p>
+              <h3>Vellore Institute of Technology, Vellore</h3>
+              <p class="education-degree">B.Tech in Information Technology</p>
+              <p class="education-meta">2025 intake, expected graduation 2029 (currently in fourth semester)</p>
               <p class="competency-detail">
-                Ongoing undergraduate coursework in programming, data structures, algorithms, databases, operating systems, computer networks, mathematics, machine learning, and data science.
+                Coursework so far covers programming, data structures, algorithms, databases, operating systems, computer networks, math, machine learning, and data science.
               </p>
             </div>
           </div>
 
           <div data-reveal="stagger" style="--stagger: 1">
-            <ul class="competency-list" aria-label="Technical disciplines">
+            <ul class="competency-list" aria-label="Things I actually build with">
               <li class="competency-row">
-                <span class="competency-name">Frontend &amp; product engineering</span>
-                <span class="competency-detail">Responsive product interfaces, interactive previews, API integration, data visualization, and accessible web workflows.</span>
+                <span class="competency-name">Frontend and web UI</span>
+                <span class="competency-detail">Responsive layouts, interactive previews, API integration, charts, and making browser interfaces feel snappy.</span>
               </li>
               <li class="competency-row">
-                <span class="competency-name">Embedded systems &amp; robotics</span>
-                <span class="competency-detail">ESP32, C++, FreeRTOS, optical encoders, IMU sensing, PID control, odometry, telemetry, and autonomous navigation.</span>
+                <span class="competency-name">Embedded and robotics</span>
+                <span class="competency-detail">ESP32, C++, FreeRTOS, optical encoders, IMU sensors, PID control, odometry, and waypoint navigation.</span>
               </li>
               <li class="competency-row">
-                <span class="competency-name">Scientific computing &amp; simulation</span>
-                <span class="competency-detail">Fluid dynamics, Lattice Boltzmann D2Q9 and D3Q19 methods, physical modelling, WebGL, and Three.js.</span>
+                <span class="competency-name">Simulation and 3D</span>
+                <span class="competency-detail">Fluid dynamics, Lattice Boltzmann D2Q9 and D3Q19 solvers, physics modelling, WebGL, and Three.js.</span>
               </li>
               <li class="competency-row">
-                <span class="competency-name">Systems software</span>
-                <span class="competency-detail">Electron, TypeScript, Windows WMI and CIM telemetry, local execution, and desktop tooling.</span>
+                <span class="competency-name">Desktop tools</span>
+                <span class="competency-detail">Electron, TypeScript, Windows WMI and CIM telemetry, and local desktop utilities.</span>
               </li>
               <li class="competency-row">
-                <span class="competency-name">Applied AI</span>
-                <span class="competency-detail">Local-first agent architectures, Python and FastAPI orchestration, tool execution, multimodal models, and voice systems.</span>
+                <span class="competency-name">Local-first AI</span>
+                <span class="competency-detail">Python and FastAPI agent runtimes, local tool execution, voice pipelines, and multimodal models.</span>
               </li>
               <li class="competency-row">
-                <span class="competency-name">Application development</span>
-                <span class="competency-detail">Android, Kotlin, Jetpack Compose, Room SQLite, foreground services, MapLibre, and privacy-aware design.</span>
+                <span class="competency-name">Android</span>
+                <span class="competency-detail">Kotlin, Jetpack Compose, Room SQLite, foreground services, MapLibre, and on-device privacy.</span>
               </li>
             </ul>
           </div>
@@ -776,69 +774,69 @@
       </div>
     </section>
 
-    <section id="timeline" class="band band-surface" data-chapter="Chronology" data-theme="light" aria-labelledby="timeline-heading">
+    <section id="timeline" class="band band-surface" data-chapter="So far" data-theme="light" aria-labelledby="timeline-heading">
       <div class="container">
-        <h2 id="timeline-heading" class="section-title" data-reveal>Chronology</h2>
+        <h2 id="timeline-heading" class="section-title" data-reveal>So far</h2>
         <ol class="timeline-list" data-reveal>
           <li class="timeline-row">
             <span class="timeline-period">2026 &ndash; Present</span>
             <div class="timeline-content">
-              <h3>Frontend Developer Intern, Vaarta</h3>
-              <p>Redesigning landing experiences, waitlist API workflows, financial dossier interfaces, depth-toggle exploration, and heatmap patterns.</p>
+              <h3>Frontend Developer Intern at Vaarta</h3>
+              <p>Working on the landing redesign, waitlist API flow, financial dossier views, depth toggles, and heatmaps.</p>
             </div>
           </li>
           <li class="timeline-row">
             <span class="timeline-period">2026</span>
             <div class="timeline-content">
-              <h3>ImpactX 3.0 Hackathon, Third Place Overall</h3>
-              <p>Owned backend WebSocket telemetry and Raspberry Pi edge diagnostics for FarmAssist AI.</p>
+              <h3>Third Place Overall at ImpactX 3.0</h3>
+              <p>Built the WebSocket backend and Raspberry Pi edge diagnostics for FarmAssist AI.</p>
             </div>
           </li>
           <li class="timeline-row">
             <span class="timeline-period">2025 &ndash; 2026</span>
             <div class="timeline-content">
               <h3>AutoBot, Atlas, 3D Room, Berry &amp; Performance Monitor</h3>
-              <p>Built across twelve-layer ESP32 robotics, Kotlin Android geographic tracking, compressed WebGL 3D workspaces, local-first AI agents, and Windows telemetry.</p>
+              <p>Spent most of the year bouncing between ESP32 robotics, Kotlin Android maps, Three.js rooms, Python agents, and Windows telemetry.</p>
             </div>
           </li>
           <li class="timeline-row">
             <span class="timeline-period">2025 &ndash; 2029</span>
             <div class="timeline-content">
               <h3>B.Tech Information Technology, VIT Vellore</h3>
-              <p>2025 intake, currently progressing through fourth-semester computer science, systems, and mathematics studies.</p>
+              <p>Started in 2025; currently in my fourth semester studying core CS, systems, and math.</p>
             </div>
           </li>
           <li class="timeline-row">
             <span class="timeline-period">2024 &ndash; 2026</span>
             <div class="timeline-content">
               <h3>WindSim Aerodynamics &amp; CFD</h3>
-              <p>Reduced-order 3D wind sandbox and voxelised CPU-reference D3Q19 Lattice Boltzmann CFD lab.</p>
+              <p>Built the reduced-order 3D wind sandbox and the CPU-reference D3Q19 Lattice Boltzmann CFD lab.</p>
             </div>
           </li>
         </ol>
       </div>
     </section>
 
-    <section class="band" data-chapter="Availability" data-theme="light" aria-labelledby="closing-heading">
+    <section class="band" data-chapter="Next" data-theme="light" aria-labelledby="closing-heading">
       <div class="container closing-grid" data-reveal>
         <div>
-          <h2 id="closing-heading" class="section-title">What comes next</h2>
+          <h2 id="closing-heading" class="section-title">What I'm looking for</h2>
           <p class="closing-statement">
-            Looking toward Summer 2027 software engineering internships, frontend and product roles, embedded robotics collaborations, and hardware-oriented hackathons.
+            I'm still an undergrad, so I'm looking ahead to Summer 2027 internships in software, frontend, or product engineering, plus robotics collaborations and hardware hackathons along the way.
           </p>
         </div>
 
         <div class="closing-right">
-          <p class="closing-prompt">Say hello</p>
+          <p class="closing-prompt">Say hi</p>
           <div class="closing-links">
-            <a href="contact.html" class="text-link">Open contact page</a>
+            <a href="contact.html" class="text-link">Go to contact page</a>
             <button type="button" class="text-link" data-action="copy-email" data-email="jaijiteshsp@gmail.com">
               jaijiteshsp@gmail.com
             </button>
-            <a href="personal.html" class="text-link">Personal archive &amp; 3D badge</a>
+            <a href="personal.html" class="text-link">Personal page &amp; 3D badge</a>
           </div>
           <p class="closing-meta">
-            Vellore and Bangalore, India &middot; VIT Vellore undergraduate (2025&ndash;2029)
+            Based between Vellore and Bangalore. VIT Vellore (2025&ndash;2029).
           </p>
         </div>
       </div>
@@ -847,10 +845,10 @@
 
   <footer class="site-footer">
     <div class="container footer-line">
-      <span>Jaijitesh Suryaprakash &middot; VIT Vellore</span>
+      <span>Jaijitesh Suryaprakash, VIT Vellore</span>
       <ul class="footer-nav">
-        <li><a href="#proj-room3d">Builds</a></li>
-        <li><a href="personal.html">Archive</a></li>
+        <li><a href="#proj-room3d">Projects</a></li>
+        <li><a href="personal.html">Personal</a></li>
         <li><a href="contact.html">Contact</a></li>
         <li><a href="https://github.com/BerrF35" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/jaijitesh/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
@@ -859,25 +857,25 @@
     </div>
   </footer>
 
-  <!-- Native HTML Top-Layer Command Palette (`closedby="any"`, Modern Web Guidance) -->
-  <dialog id="cmdDialog" class="cmd-dialog" closedby="any" aria-label="Command palette">
+  <!-- Quick jump command palette -->
+  <dialog id="cmdDialog" class="cmd-dialog" closedby="any" aria-label="Quick jump menu">
     <div class="cmd-head">
-      <input type="search" id="cmdInput" class="cmd-input" placeholder="Jump to a build, X-Ray, or command..." autocomplete="off">
+      <input type="search" id="cmdInput" class="cmd-input" placeholder="Jump to a project, toggle X-Ray, or run an action..." autocomplete="off">
       <button type="button" id="cmdCloseBtn" class="cmd-close">Esc</button>
     </div>
-    <ul id="cmdList" class="cmd-list" role="listbox" aria-label="Available commands"></ul>
+    <ul id="cmdList" class="cmd-list" role="listbox" aria-label="Available actions"></ul>
     <div class="cmd-foot">
-      <span>Arrows to move &middot; Enter to run</span>
-      <span id="cmdSoundStatus">Tactile clicks: Off</span>
+      <span>Arrow keys to move, Enter to pick</span>
+      <span id="cmdSoundStatus">Click sounds: Off</span>
     </div>
   </dialog>
 
-  <!-- Schematic X-Ray Live HUD (Visible only in X-Ray Mode) -->
+  <!-- X-Ray status bar -->
   <div id="xrayHud" class="xray-hud" role="status" aria-live="polite">
-    <span id="xrayStats">1440 x 900 &middot; 0 KB framework</span>
+    <span id="xrayStats">1440 x 900, 0 KB framework</span>
     <button type="button" id="xrayExitBtn">Exit X-Ray (X)</button>
   </div>
 
-  <script type="module" src="js/portfolioEngine.js?v=8.0.0"></script>
+  <script type="module" src="js/portfolioEngine.js?v=9.0.0"></script>
 </body>
 </html>

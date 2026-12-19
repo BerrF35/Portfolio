@@ -1,6 +1,6 @@
 /**
- * JAIJITESH SURYAPRAKASH — EVENT BADGE 3D
- * Three.js lanyard badge with studio daylight lighting and off-screen pause optimization.
+ * Interactive 3D lanyard badge for personal.html.
+ * Uses Three.js with spring damping and pauses automatically off-screen.
  */
 
 export class EventBadge3D {

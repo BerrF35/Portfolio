@@ -1,12 +1,9 @@
-/* ==========================================================================
-   JAIJITESH SURYAPRAKASH: PERSONAL ENGINEERING SITE
-   Visual System: Frost & Slate · Purposeful Mechanical Motion & X-Ray Layer
-   ========================================================================== */
-
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 */
+/*
+ * Personal site stylesheet (Jaijitesh Suryaprakash)
+ */
 
 :root {
-  /* Palette — Frost & Slate */
+  /* Palette: frost and slate */
   --bg: #f7f9fa;
   --surface: #ecf0f2;
   --surface-strong: #dfe6ea;
@@ -36,7 +33,7 @@
   --focus-ring: #0d7480;
   --focus-ring-dark: #58c2cf;
 
-  /* Typography — One coherent family (Stack Sans Headline + Stack Sans Text) */
+  /* Fonts */
   --font-display: 'Stack Sans Headline', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-body: 'Stack Sans Text', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
@@ -381,8 +378,8 @@ html.xray-mode button:focus-visible {
 }
 
 .brand-mark-tile {
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   flex-shrink: 0;
 }
 
@@ -640,7 +637,7 @@ html.xray-mode button:focus-visible {
   color: var(--accent-on-dark);
 }
 
-/* --- Masked Baseline Load Typesetting (Settles in < 0.9s) --- */
+/* --- Hero headline & intro entrance --- */
 .line-mask {
   display: block;
   overflow: clip;
@@ -662,7 +659,7 @@ html.xray-mode button:focus-visible {
   .js .prologue-enter {
     opacity: 0;
     transform: translateY(14px);
-    animation: quiet-settle 540ms var(--ease-out) forwards;
+    animation: hero-settle 540ms var(--ease-out) forwards;
     animation-delay: var(--d, 220ms);
   }
 }
@@ -671,11 +668,11 @@ html.xray-mode button:focus-visible {
   to { transform: translateY(0); }
 }
 
-@keyframes quiet-settle {
+@keyframes hero-settle {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* --- Optical Shutter Reveal on Studio Plates --- */
+/* --- Photo shutter reveal --- */
 .media-frame,
 .diorama-hero-frame,
 .portrait-frame {
@@ -702,7 +699,7 @@ html.xray-mode button:focus-visible {
   }
 }
 
-/* --- Prologue (Human Personal Opening + Pointer-Reactive 4-Stratum Stack) --- */
+/* --- Intro section --- */
 .prologue {
   padding-top: clamp(2.75rem, 6vw, 5.25rem);
   padding-bottom: clamp(3.5rem, 7vw, 6.25rem);
@@ -772,7 +769,7 @@ html.xray-mode button:focus-visible {
   padding-top: 0.2rem;
 }
 
-/* Interactive 4-Stratum Stack Instrument (`data-ui`) */
+/* Interactive 4-row sketch */
 .stack-instrument {
   background-color: var(--field-dark);
   color: var(--ink-on-dark);
@@ -914,7 +911,7 @@ html.xray-mode button:focus-visible {
   }
 }
 
-/* --- Narrative Bands & Chapter Bridges --- */
+/* --- Section bands --- */
 .band {
   padding-block: var(--space-section);
   position: relative;
@@ -1003,7 +1000,7 @@ html.xray-mode button:focus-visible {
   color: var(--ink-on-dark);
 }
 
-/* --- Witty Margin Annotations (Visible ONLY in Schematic X-Ray Mode) --- */
+/* --- Margin notes (visible in X-Ray mode) --- */
 .xray-margin-note {
   display: none;
   margin-top: 1.25rem;
@@ -1019,7 +1016,7 @@ html.xray-mode .xray-margin-note {
   display: block;
 }
 
-/* --- Chapter I: Vaarta (Smooth CSS Grid Depth Disclosure) --- */
+/* --- Vaarta experience --- */
 .vaarta-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
@@ -1181,7 +1178,7 @@ html.xray-mode .xray-margin-note {
   }
 }
 
-/* --- Chapter II: 3D Room in Your Browser (Scroll-Settling Diorama + Odometer Digits) --- */
+/* --- 3D Room section --- */
 .diorama-stage {
   display: flex;
   flex-direction: column;
@@ -1268,7 +1265,7 @@ html.xray-mode .xray-margin-note {
   }
 }
 
-/* --- Chapter III: AutoBot (12-Layer Stack + Live Interactive PID Step Tuner) --- */
+/* --- AutoBot section --- */
 .autobot-intro {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
@@ -1438,7 +1435,7 @@ html.xray-mode .xray-margin-note {
   }
 }
 
-/* --- Chapter IV: WindSim Deep Slate Wind Tunnel + Drag-to-Pitch Lab --- */
+/* --- WindSim section --- */
 .windsim-layout {
   display: flex;
   flex-direction: column;
@@ -1626,7 +1623,7 @@ html.xray-mode .xray-margin-note {
   }
 }
 
-/* --- Chapter V: Personal Systems (Atlas SVG Route + Berry + PerfMon) --- */
+/* --- Local tools: Atlas, Berry, Performance Monitor --- */
 .atlas-feature {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
@@ -1871,7 +1868,7 @@ html.xray-mode .xray-margin-note {
   }
 }
 
-/* --- Chapter VI: Recognition Spotlight (ImpactX 3.0) --- */
+/* --- ImpactX 3.0 section --- */
 .recognition-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
@@ -1936,7 +1933,7 @@ html.xray-mode .xray-margin-note {
   }
 }
 
-/* --- Epilogue: Approach, Education, Competencies & Timeline --- */
+/* --- About, VIT Vellore, timeline --- */
 .about-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -2068,7 +2065,7 @@ html.xray-mode .xray-margin-note {
   }
 }
 
-/* --- Closing Availability Invitation --- */
+/* --- Closing section --- */
 .closing-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
@@ -2117,7 +2114,7 @@ html.xray-mode .xray-margin-note {
   }
 }
 
-/* --- Single Quiet Footer Line --- */
+/* --- Footer --- */
 .site-footer {
   padding-top: clamp(3.5rem, 7vw, 6rem);
   padding-bottom: 2.25rem;
@@ -2172,7 +2169,7 @@ html.xray-mode .xray-margin-note {
   }
 }
 
-/* --- Personal Archive Page (`personal.html`) --- */
+/* --- Personal page (`personal.html`) --- */
 .page-intro {
   padding-top: clamp(3rem, 6vw, 5rem);
   padding-bottom: clamp(2.25rem, 4.5vw, 3.75rem);
@@ -2408,7 +2405,7 @@ html.xray-mode .xray-margin-note {
   }
 }
 
-/* --- Contact Page (`contact.html`) --- */
+/* --- Contact page (`contact.html`) --- */
 .contact-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
@@ -2548,7 +2545,7 @@ textarea.form-control {
   background-color: var(--accent);
 }
 
-/* --- Native Details Accordion (Modern Web Guidance) --- */
+/* --- Details accordion --- */
 .faq-accordion {
   display: flex;
   flex-direction: column;
@@ -2628,7 +2625,7 @@ textarea.form-control {
   }
 }
 
-/* --- Native HTML `<dialog>` Command Palette (Modern Web Guidance Top-Layer) --- */
+/* --- Quick jump dialog --- */
 .cmd-dialog {
   margin: auto;
   width: min(560px, calc(100vw - 2rem));
@@ -2783,7 +2780,7 @@ textarea.form-control {
   gap: 0.5rem;
 }
 
-/* --- Schematic X-Ray Mode Overrides (`html.xray-mode`) --- */
+/* --- X-Ray mode overrides --- */
 html.xray-mode {
   --bg: var(--xray-bg);
   --surface: var(--xray-surface);
@@ -2876,7 +2873,7 @@ html.xray-mode .xray-hud {
   transform: translateY(0);
 }
 
-/* --- Choreographed Section Entrances (No Generic Same-Fade Stamp) --- */
+/* --- Scroll reveals --- */
 @media (prefers-reduced-motion: no-preference) {
   .js [data-reveal] {
     opacity: 0;

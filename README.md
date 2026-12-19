@@ -1,52 +1,42 @@
-# Jaijitesh Suryaprakash — Portfolio
+# Jaijitesh Suryaprakash
 
 [![Live Site](https://img.shields.io/badge/Live%20Site-berrf35.github.io%2FPortfolio-0d7480?style=flat-square)](https://berrf35.github.io/Portfolio/)
 [![GitHub](https://img.shields.io/badge/GitHub-BerrF35-1f3038?style=flat-square&logo=github)](https://github.com/BerrF35)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Jaijitesh%20Suryaprakash-0A66C2?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/jaijitesh/)
 
-> Personal portfolio of **Jaijitesh Suryaprakash (Berry)** — Frontend Developer Intern at Vaarta and Information Technology undergraduate at VIT Vellore (2025–2029).
-
 <p align="center">
-  <img src="assets/images/portfolio-preview.jpg" alt="Jaijitesh Suryaprakash Portfolio Preview" width="100%">
+  <img src="assets/images/portfolio-preview.jpg" alt="Preview of my site" width="100%">
 </p>
 
----
+## Hey, I'm Jaijitesh (Berry)
 
-## About Me
+I'm a fourth-semester B.Tech Information Technology student at **VIT Vellore** (2025 intake, graduating in 2029), currently interning on frontend at **Vaarta**.
 
-I'm Jaijitesh, a fourth-semester B.Tech Information Technology student at **Vellore Institute of Technology (VIT), Vellore** (2025 intake, expected graduation 2029), and currently a **Frontend Developer Intern at Vaarta**.
+I like opening up the black box underneath whatever I'm building. Half the time that keeps me in the browser working on UI or 3D scenes; the other half it turns into ESP32 robotics firmware, an Android tracker, or a fluid solver running on my laptop.
 
-I build across the boundary between software interfaces, physical hardware, mathematical computation, and local-first systems. I prefer understanding how systems behave internally—from modular microcontroller firmware and numerical fluid solvers to responsive product UI and private Android apps—rather than treating everything underneath as a black box.
+Since I'm still an undergrad, I'm looking ahead to **Summer 2027 internships** in software, frontend, or product engineering, along with embedded robotics collaborations and hardware hackathons.
 
-Currently exploring opportunities for **Summer 2027 software engineering internships**, frontend and product engineering internships, software collaborations, embedded robotics projects, and hardware-oriented hackathons.
+## Right now
 
----
+### Vaarta: Frontend Developer Intern (2026 - Present)
+I work across two repos (`vaarta-landing` and `vaarta-webapp`) through feature branches and PRs:
+- **`vaarta-landing`**: Worked on redesigning the landing layout, built pointer-driven product previews for a light theme, wired up the API-backed waitlist page, and smoothed out scrolling, carousels, and mobile layouts.
+- **`vaarta-webapp`**: Built interactive concept screens for reading financial dossiers, worked on evidence inspection and Know More depth toggles, tweaked heatmaps, and cleaned up feed filtering.
 
-## Experience
+## Stuff I've built
 
-### Vaarta — Frontend Developer Intern (`2026 – Present`)
-Contributing to frontend product development across `vaarta-landing` and `vaarta-webapp` via feature branches, commits, and pull-request workflows:
-- **Landing (`vaarta-landing`)**: Substantial landing-page redesign and visual refinement, interactive pointer-driven product previews, navigation and light-theme interactions, API-backed waitlist workflows, scrolling/carousel tuning, and preview performance improvements.
-- **Web App (`vaarta-webapp`)**: Interactive concept interfaces for financial dossiers, evidence exploration and Know More depth-toggle interactions, heatmap visualization patterns, and feed filtering refinements.
+- **[AutoBot](https://github.com/BerrF35/AutoBot)**: My ESP32-WROOM-32 tracked autonomous robot. Built around a 12-layer C++ / FreeRTOS firmware stack, optical quadrature encoders, QMI8658 6-axis IMU, INA219 power monitoring, closed-loop PID and trajectory profiling, waypoint navigation, and a WebSocket browser HUD.
+- **[WindSim](https://github.com/BerrF35/Windsim)** ([Live](https://berrf35.github.io/Windsim/)): Split into a reduced-order 3D wind sandbox and a CFD lab with voxelised geometry, boundary conditions, and a CPU-reference D3Q19 Lattice Boltzmann solver (the full WebGPU compute backend isn't built yet; WebGPU handles visualization and capability routing for now).
+- **[Atlas](https://github.com/BerrF35/Atlas)**: My private Android location log in Kotlin, Jetpack Compose, Room SQLite, Coroutines/Flow, foreground services, and MapLibre. Records movement locally, breaks it into trips, and exports to GPX, GeoJSON, or CSV.
+- **[3D Room in Your Browser](https://github.com/BerrF35/3d-room-in-your-browser)** ([Live](https://berrf35.github.io/3d-room-in-your-browser/)): A first-person Three.js room modelled after my desk, complete with a working JAIJITESH.OS desktop inside it. Draco compression and texture cleanup cut 3D asset size by **88.8%**, backed by a **37-check** Playwright test suite.
+- **[FarmAssist AI](https://github.com/BerrF35/FarmAssist)**: **Third Place Overall at ImpactX 3.0 Hackathon (2026)**. I built the WebSocket backend and got crop-leaf image diagnostics running directly on a Raspberry Pi.
+- **[Berry](https://github.com/BerrF35/Berry)**: My local-first Python and FastAPI desktop AI agent. Connects LLMs (local or external providers when configured) to shell commands, local files, modular skills, persistent local memory, voice input, and a browser automation relay.
+- **[Performance Monitor](https://github.com/BerrF35/Performance-Monitor)**: Windows hardware monitor built with Electron, React, TypeScript, Tailwind CSS, Zustand, Recharts, and WMI/CIM (marks fallback estimates honestly when laptop hardware locks sensors).
+- **[SpeakSafe](https://github.com/BerrF35/speaksafe)** ([Live](https://berrf35.github.io/speaksafe/)): Experimenting with spotting AI-generated speech using acoustic features, ML classifiers, and spectrograms.
 
----
+## Reach me
 
-## Selected Projects
-
-- **[AutoBot](https://github.com/BerrF35/AutoBot)** — ESP32-WROOM-32 tracked autonomous robotics platform engineered around a twelve-layer C++ / FreeRTOS firmware architecture, optical quadrature encoders, QMI8658 6-axis IMU, INA219 power telemetry, closed-loop PID & trajectory profiling, autonomous waypoint navigation, and a WebSocket browser HUD.
-- **[WindSim](https://github.com/BerrF35/Windsim)** ([Live Site](https://berrf35.github.io/Windsim/)) — Browser-native aerodynamics sandbox and CFD laboratory combining reduced-order 3D flight physics with voxelised geometry, boundary conditions, and a CPU-reference D3Q19 Lattice Boltzmann solver (WebGPU currently used for visualization and capability routing).
-- **[Atlas](https://github.com/BerrF35/Atlas)** — Native Android application (Kotlin, Jetpack Compose, Room/SQLite, Coroutines/Flow, foreground services, MapLibre) for passive movement recording, adaptive sampling, transport classification, journey reconstruction, and GPX/GeoJSON/CSV export.
-- **[3D Room in Your Browser](https://github.com/BerrF35/3d-room-in-your-browser)** ([Live Demo](https://berrf35.github.io/3d-room-in-your-browser/)) — Interactive first-person WebGL engineering workstation and simulated JAIJITESH.OS desktop featuring an **88.8% reduction in 3D asset file size** (Draco + texture optimization) and a **37-check Playwright verification suite**.
-- **[FarmAssist AI](https://github.com/BerrF35/FarmAssist)** — **Third Place Overall at ImpactX 3.0 Hackathon (2026)**. Owned backend communication architecture, WebSocket telemetry, and Raspberry Pi edge image diagnostics.
-- **[Berry](https://github.com/BerrF35/Berry)** — Local-first Python & FastAPI desktop AI agent runtime connecting language models (local or external when configured) to OS execution, browser automation relay, modular skills, persistent local memory, and voice pipelines.
-- **[Performance Monitor](https://github.com/BerrF35/Performance-Monitor)** — Windows hardware telemetry desktop dashboard built with Electron, React, TypeScript, Tailwind CSS, Zustand, Recharts, and WMI/CIM interfaces (with transparent fallback estimates where sensors are unavailable).
-- **[SpeakSafe](https://github.com/BerrF35/speaksafe)** ([Live Site](https://berrf35.github.io/speaksafe/)) — AI-generated speech detection combining acoustic feature extraction, ML classification, and spectrogram visualization.
-
----
-
-## Connect
-
-- **Portfolio**: [https://berrf35.github.io/Portfolio/](https://berrf35.github.io/Portfolio/)
+- **Site**: [berrf35.github.io/Portfolio](https://berrf35.github.io/Portfolio/)
 - **GitHub**: [@BerrF35](https://github.com/BerrF35)
 - **LinkedIn**: [Jaijitesh Suryaprakash](https://www.linkedin.com/in/jaijitesh/)
 - **Email**: [jaijiteshsp@gmail.com](mailto:jaijiteshsp@gmail.com)

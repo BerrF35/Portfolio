@@ -1,134 +1,134 @@
 /**
- * JAIJITESH SURYAPRAKASH: PORTFOLIO ENGINE (v8.0.0)
- * Purposeful mechanical motion, schematic X-Ray inspection, top-layer Command Palette,
- * procedural tactile audio, and live engineering instruments. Zero framework dependencies.
+ * Client-side interactions for my portfolio:
+ * chapter-aware header, X-Ray view, quick jump menu, subtle optional click audio,
+ * and the interactive widgets for AutoBot, WindSim, Atlas, Berry, and Performance Monitor.
  */
 
 const AUTOBOT_LAYERS = [
   {
-    group: 'Silicon foundation \u00B7 Layer 1 of 12',
+    group: 'Base layer, 1 of 12',
     title: 'Hardware abstraction',
-    body: 'Isolates ESP32-WROOM-32 pin mappings, motor driver PWM channels, I2C peripherals, and quadrature encoder interrupts behind clean C++ interfaces so upper control and autonomy layers stay modular and testable.',
-    hw: 'Boundary: Motor H-bridge PWM, optical quadrature encoders, QMI8658 6-axis IMU, INA219 power bus.'
+    body: 'Keeps ESP32 pinouts, motor PWM channels, I2C devices, and encoder interrupts behind plain C++ interfaces. That way I can swap wiring or hardware without rewriting the navigation code above it.',
+    hw: 'Touches: Motor H-bridge PWM, optical quadrature encoders, QMI8658 IMU, INA219 power bus.'
   },
   {
-    group: 'Control & link tier \u00B7 Layer 2 of 12',
+    group: 'Control and link, 2 of 12',
     title: 'Motion and PID control',
-    body: 'Regulates left and right tracked drive velocities through closed-loop PID feedback paired with smooth acceleration trajectory profiling so turns and speed transitions remain predictable across changing floor friction.',
-    hw: 'Inputs: Quadrature encoder velocity ticks, target linear and angular velocity commands.'
+    body: 'Holds left and right track speeds steady using closed-loop PID plus smooth acceleration ramps, so turns and starts stay predictable even when floor grip changes.',
+    hw: 'Inputs: Quadrature encoder ticks and target linear and angular velocity commands.'
   },
   {
-    group: 'Navigation tier \u00B7 Layer 3 of 12',
+    group: 'Navigation, 3 of 12',
     title: 'Navigation and odometry',
-    body: 'Integrates differential track displacements and heading updates into continuous pose estimates (x, y, heading) so autonomous routines can track distance travelled and orientation relative to origin.',
-    hw: 'Outputs: Continuous pose estimate feeding waypoint guidance and telemetry HUD.'
+    body: 'Integrates left and right track motion with heading updates into a running (x, y, heading) pose so autonomous runs know roughly where they are relative to where they started.',
+    hw: 'Outputs: Live pose estimate feeding waypoint tracking and the browser HUD.'
   },
   {
-    group: 'Navigation tier \u00B7 Layer 4 of 12',
+    group: 'Navigation, 4 of 12',
     title: 'Sensor fusion and perception',
-    body: 'Combines six-axis inertial data from the QMI8658 IMU with wheel odometry and INA219 bus voltage and current telemetry to stabilize heading estimates and observe electrical load under real drive conditions.',
-    hw: 'Sensors: QMI8658 accelerometer and gyroscope, INA219 voltage and current telemetry.'
+    body: 'Blends six-axis data from the QMI8658 IMU with wheel odometry and INA219 voltage and current readings to keep heading drift down and watch electrical load while driving.',
+    hw: 'Sensors: QMI8658 accelerometer and gyroscope, INA219 bus voltage and current.'
   },
   {
-    group: 'Top tier \u00B7 Layer 5 of 12',
+    group: 'Top tier, 5 of 12',
     title: 'Behaviour arbitration',
-    body: 'Resolves competing drive requests between manual operator commands, autonomous waypoint guidance, and protective overrides through explicit priority rules rather than tangled conditional flags.',
-    hw: 'Role: Single point of authority selecting the active command vector.'
+    body: 'Picks a single winning drive command when manual controls, autonomous waypoints, and safety overrides all want the motors at once, using explicit priority rules instead of messy nested flags.',
+    hw: 'Job: Single place deciding which command actually reaches the motors.'
   },
   {
-    group: 'Top tier \u00B7 Layer 6 of 12',
+    group: 'Top tier, 6 of 12',
     title: 'Mission execution',
-    body: 'Tracks multi-step autonomous sequences as explicit state transitions (launch, transit, hold, return, and completion) so missions can pause, resume, or abort cleanly on command.',
-    hw: 'Coordinates: Waypoint planner, behaviour arbiter, and operator state reporting.'
+    body: 'Runs multi-step autonomous jobs as a clean state machine (launch, transit, hold, return, done) so I can pause, resume, or abort a run without leaving stray motor state behind.',
+    hw: 'Coordinates: Waypoint planner, behaviour arbiter, and status reporting.'
   },
   {
-    group: 'Navigation tier \u00B7 Layer 7 of 12',
+    group: 'Navigation, 7 of 12',
     title: 'Waypoint planning',
-    body: 'Converts ordered target coordinates into heading and speed references for the motion layer, managing arrival tolerances and smooth turn transitions between consecutive path segments.',
-    hw: 'Interfaces: Browser HUD mission uploads and live odometry pose feedback.'
+    body: 'Turns a list of target points into heading and speed targets for the motion layer, handling arrival tolerance and smooth turns between segments.',
+    hw: 'Talks to: Mission uploads from the browser HUD and live odometry.'
   },
   {
-    group: 'Silicon foundation \u00B7 Layer 8 of 12',
+    group: 'Base layer, 8 of 12',
     title: 'Persistent configuration',
-    body: 'Stores tunable PID gains, kinematics constants, sensor calibration offsets, and safety thresholds in non-volatile ESP32 storage so bench tuning survives power cycles without recompiling firmware.',
-    hw: 'Storage: ESP32 non-volatile flash parameters with runtime validation.'
+    body: 'Saves PID gains, kinematics constants, sensor offsets, and safety limits to ESP32 flash so bench tuning survives a reboot without recompiling firmware.',
+    hw: 'Storage: Non-volatile ESP32 flash with sanity checks on load.'
   },
   {
-    group: 'Control & link tier \u00B7 Layer 9 of 12',
+    group: 'Control and link, 9 of 12',
     title: 'WebSocket communication',
-    body: 'Streams live robot pose, velocity, inertial attitude, and INA219 power telemetry to the browser-based command HUD while accepting structured control and mission packets over a persistent socket.',
-    hw: 'Transport: Persistent WebSocket messaging over local Wi-Fi.'
+    body: 'Streams live pose, speed, IMU tilt, and INA219 power numbers to my browser HUD and takes structured drive or mission packets back over a persistent socket.',
+    hw: 'Link: Persistent WebSocket over local Wi-Fi.'
   },
   {
-    group: 'Control & link tier \u00B7 Layer 10 of 12',
+    group: 'Control and link, 10 of 12',
     title: 'Event distribution',
-    body: 'Decouples producers and consumers inside the firmware through typed internal events (mode switches, faults, mission progress, and telemetry ticks), avoiding brittle circular dependencies between subsystems.',
-    hw: 'Pattern: Lightweight internal event bus across firmware modules.'
+    body: 'Passes typed internal events (mode changes, faults, mission updates, telemetry ticks) between firmware modules without tangling everything into circular includes.',
+    hw: 'Pattern: Small internal event bus across modules.'
   },
   {
-    group: 'Silicon foundation \u00B7 Layer 11 of 12',
+    group: 'Base layer, 11 of 12',
     title: 'Task scheduling',
-    body: 'Separates time-sensitive motor control and sensor reads from Wi-Fi networking and WebSocket serialization across dedicated FreeRTOS tasks with clear stack budgets and priority ordering.',
-    hw: 'Runtime: FreeRTOS dual-core task partitioning on ESP32-WROOM-32.'
+    body: 'Splits timing-sensitive motor control and sensor reads away from Wi-Fi and WebSocket JSON work across separate FreeRTOS tasks with their own stack sizes and priorities.',
+    hw: 'Runtime: Dual-core FreeRTOS tasks on ESP32-WROOM-32.'
   },
   {
-    group: 'Top tier \u00B7 Layer 12 of 12',
+    group: 'Top tier, 12 of 12',
     title: 'Safety supervision',
-    body: 'Monitors communication heartbeats, brownout or over-current conditions via INA219 telemetry, and unexpected state faults, cutting motor output cleanly into a safe stopped state whenever invariants break.',
-    hw: 'Authority: Highest-priority failsafe override above manual and autonomous modes.'
+    body: 'Watches connection heartbeats, brownouts or over-current spikes from the INA219, and unexpected state faults, cutting motor output straight to a safe stop whenever something looks wrong.',
+    hw: 'Authority: Highest-priority override above both manual and autonomous modes.'
   }
 ];
 
 const HERO_STRATA = {
   surface: {
-    text: 'Interactive financial dossiers, light-theme redesigns at Vaarta, and an 88.8% compressed 3D WebGL room.',
+    text: 'Light-theme UI and financial dossiers at Vaarta, plus my 88.8% compressed 3D WebGL room.',
     href: '#experience',
-    cta: 'Read Vaarta & 3D Room'
+    cta: 'Go to Experience'
   },
   silicon: {
-    text: 'Twelve-layer ESP32 FreeRTOS tracked rover (AutoBot) and Third Place ImpactX 3.0 Raspberry Pi edge inference.',
+    text: 'My 12-layer ESP32 FreeRTOS tracked rover (AutoBot) and our Third Place ImpactX 3.0 Raspberry Pi build.',
     href: '#proj-autobot',
-    cta: 'Inspect hardware builds'
+    cta: 'See hardware builds'
   },
   physics: {
-    text: 'Reduced-order 3D aerodynamics sandbox paired with a voxelised CPU-reference D3Q19 Lattice Boltzmann CFD lab.',
+    text: 'A reduced-order 3D wind sandbox alongside a voxelised CPU-reference D3Q19 Lattice Boltzmann CFD lab.',
     href: '#proj-windsim',
-    cta: 'Open WindSim lab'
+    cta: 'Try WindSim tunnel'
   },
   runtime: {
-    text: 'Private Kotlin Android movement history (Atlas), local-first Python AI orchestration (Berry), and Windows WMI telemetry.',
+    text: 'My private Kotlin Android location log (Atlas), local-first Python agent (Berry), and Windows WMI monitor.',
     href: '#systems',
-    cta: 'Explore personal systems'
+    cta: 'See local tools'
   }
 };
 
 const ATLAS_SEGMENTS = {
-  capture: 'Background foreground service adapts GPS and inertial sensor sampling rates to battery and movement state while logging tracking interruptions transparently.',
-  classify: 'Transport-mode classification segments raw location fixes into distinct walking, cycling, and transit journeys stored locally in Room SQLite.',
-  map: 'MapLibre renders private multi-day trajectories and editable historical journeys directly on-device without uploading personal routes to third-party servers.',
-  export: 'Open portability built in from day one: export reconstructed journeys and raw tracks cleanly to GPX, GeoJSON, or CSV whenever needed.'
+  capture: 'A background foreground service adjusts GPS and motion polling to save battery, and explicitly logs whenever Android pauses or interrupts tracking.',
+  classify: 'Transport classification breaks raw GPS points into separate walking, cycling, and transit trips stored locally in Room SQLite.',
+  map: 'MapLibre draws my multi-day routes and editable trip history right on my phone without sending my location to a third-party server.',
+  export: 'Everything stays portable: I can export cleaned trips or raw tracks straight to GPX, GeoJSON, or CSV anytime.'
 };
 
 const BERRY_FLOWS = {
   shell: [
-    'Receives task session in local FastAPI runtime and loads scoped workspace permissions.',
-    'Runs local terminal and filesystem commands with deterministic stdout and stderr capture.',
-    'Routes reasoning through local-first runtime with optional external model providers when configured.'
+    'Starts the task inside the local FastAPI runtime with scoped access to my workspace.',
+    'Runs local shell and filesystem commands and captures stdout and stderr cleanly.',
+    'Keeps memory and execution local-first, while letting me plug in external model APIs whenever I want.'
   ],
   browser: [
-    'Dispatches structured DOM and navigation intents across Berry\'s dedicated browser automation relay.',
-    'Validates page state snapshots and returns clean structured observations back to the local session.',
-    'Logs session trace locally so multi-step browser tasks stay inspectable and reproducible.'
+    'Sends page navigation and DOM actions across Berry\'s dedicated browser automation relay.',
+    'Checks the returned page snapshot and feeds clean observations back into the local session.',
+    'Saves the session log locally so multi-step browser tasks stay easy to inspect and debug.'
   ],
   memory: [
-    'Indexes personal notes and project documents inside persistent local storage on the machine.',
-    'Retrieves grounded context snippets alongside voice or text queries before model inference.',
-    'Keeps personal memory local-first while letting the user choose local or external intelligence providers.'
+    'Indexes my personal notes and local docs straight on the machine.',
+    'Pulls matching context snippets alongside voice or text prompts before calling a model.',
+    'Keeps my notes local-first while still letting me switch between local and external model providers.'
   ]
 };
 
 /**
- * Zero-asset procedural tactile audio (muted by default, opt-in via Command Palette).
+ * Tiny Web Audio click synth (off by default, toggleable from the Ctrl+K jump menu).
  */
 class TactileAudio {
   constructor() {
@@ -158,7 +158,7 @@ class TactileAudio {
     try {
       sessionStorage.setItem('portfolio_sound', this.enabled ? 'on' : 'off');
     } catch (_) {
-      // Ignore private browsing storage restrictions
+      // Ignore storage errors in private mode
     }
     if (this.enabled) {
       this.playDetent(720);
@@ -267,20 +267,20 @@ export class PortfolioEngine {
     this.initPerfmonDemo();
   }
 
-  /* --- Quiet Greeting for Engineers Inspecting DevTools --- */
+  /* Little note if someone opens DevTools */
   logConsoleSignature() {
     try {
       console.log(
-        '%cJaijitesh Suryaprakash (Berry)%c  VIT Vellore \u00B7 Press X for Schematic X-Ray mode, Ctrl+K for Command Palette.',
+        '%cHey, I\'m Jaijitesh (Berry)%c  Press X for X-Ray view, or Ctrl+K to jump around.',
         'background:#1f3038;color:#58c2cf;padding:3px 7px;font-weight:600;',
         'color:#526168;padding:3px 0;'
       );
     } catch (_) {
-      // Ignore environments without styled console
+      // Ignore if console styling isn't supported
     }
   }
 
-  /* --- Chapter-Adaptive Sticky Header (Light Frost <-> Deep Slate) --- */
+  /* Flip header theme automatically when scrolling across dark bands */
   initAdaptiveHeader() {
     const header = document.getElementById('siteHeader') || document.querySelector('.site-header');
     if (!header) return;
@@ -325,7 +325,7 @@ export class PortfolioEngine {
     window.addEventListener('resize', schedule, { passive: true });
   }
 
-  /* --- Scroll-Driven Depth Gauge Fallback (for browsers without scroll() timeline) --- */
+  /* JS fallback for the top scroll progress line when scroll() timeline isn't supported */
   initDepthGaugeFallback() {
     const bar = document.getElementById('depthGaugeBar');
     if (!bar) return;
@@ -348,7 +348,7 @@ export class PortfolioEngine {
     window.addEventListener('resize', updateGauge, { passive: true });
   }
 
-  /* --- Live Chapter Reading Breadcrumb --- */
+  /* Current section label next to my name in the header */
   initChapterCrumb() {
     const crumb = document.getElementById('chapterCrumb');
     const chapters = Array.from(document.querySelectorAll('section[data-chapter]'));
@@ -361,7 +361,7 @@ export class PortfolioEngine {
       if (!name || name === 'Intro') {
         crumb.classList.remove('is-active');
       } else {
-        crumb.textContent = `\u00B7  ${name}`;
+        crumb.textContent = name;
         crumb.classList.add('is-active');
       }
 
@@ -389,7 +389,7 @@ export class PortfolioEngine {
     chapters.forEach((sec) => observer.observe(sec));
   }
 
-  /* --- Accessible Mobile Navigation --- */
+  /* Mobile menu drawer */
   initMobileMenu() {
     const btn = document.querySelector('.mobile-menu-btn');
     const nav = document.getElementById('primaryNav');
@@ -434,7 +434,7 @@ export class PortfolioEngine {
     );
   }
 
-  /* --- Schematic X-Ray Mode + Circular Aperture View Transition + Live HUD --- */
+  /* X-Ray mode with circular View Transition and live viewport stats */
   initXrayMode() {
     const root = document.documentElement;
     const toggleBtn = document.getElementById('xrayToggleBtn');
@@ -449,7 +449,7 @@ export class PortfolioEngine {
     const renderHudStats = () => {
       if (!statsEl) return;
       const domCount = document.getElementsByTagName('*').length;
-      statsEl.textContent = `${window.innerWidth} x ${window.innerHeight} \u00B7 ${domCount} nodes \u00B7 ${fps} fps \u00B7 0 KB framework`;
+      statsEl.textContent = `${window.innerWidth} x ${window.innerHeight}, ${domCount} nodes, ${fps} fps, 0 KB framework`;
     };
 
     const startHudTelemetry = () => {
@@ -575,7 +575,7 @@ export class PortfolioEngine {
       { passive: true }
     );
 
-    // Restore X-Ray state cleanly across multi-page navigation if user enabled it
+    // Keep X-Ray active when moving between pages if I turned it on
     try {
       if (sessionStorage.getItem('portfolio_xray') === 'on') {
         applyXray(true, true);
@@ -585,7 +585,7 @@ export class PortfolioEngine {
     }
   }
 
-  /* --- Native `<dialog>` Command Palette (Modern Web Guidance Top-Layer + Safari Fallbacks) --- */
+  /* Quick jump dialog (Ctrl+K / Cmd+K) */
   initCommandPalette() {
     const dialog = document.getElementById('cmdDialog');
     const openBtn = document.getElementById('cmdOpenBtn');
@@ -602,7 +602,7 @@ export class PortfolioEngine {
 
     const updateSoundLabel = () => {
       if (soundStatus) {
-        soundStatus.textContent = `Tactile clicks: ${this.audio.enabled ? 'On' : 'Off'}`;
+        soundStatus.textContent = `Click sounds: ${this.audio.enabled ? 'On' : 'Off'}`;
       }
     };
 
@@ -636,28 +636,28 @@ export class PortfolioEngine {
 
     const getCommands = () => [
       {
-        label: this.xrayActive ? 'Exit Schematic X-Ray mode' : 'Enter Schematic X-Ray mode',
+        label: this.xrayActive ? 'Turn off X-Ray view' : 'Turn on X-Ray view',
         meta: 'Press X',
-        keywords: 'xray blueprint inspect wireframe margin notes architecture',
+        keywords: 'xray blueprint inspect wireframe notes architecture',
         run: () => {
           closeTopLayer();
           if (this.toggleXray) this.toggleXray();
         }
       },
       {
-        label: this.audio.enabled ? 'Mute tactile sound clicks' : 'Enable subtle tactile sound clicks',
+        label: this.audio.enabled ? 'Mute click sounds' : 'Turn on subtle click sounds',
         meta: 'Web Audio',
         keywords: 'sound audio mute clicks hardware ticks',
         run: () => {
           this.audio.setEnabled(!this.audio.enabled);
           updateSoundLabel();
-          this.showToast(this.audio.enabled ? 'Tactile clicks enabled' : 'Tactile clicks muted');
+          this.showToast(this.audio.enabled ? 'Click sounds on' : 'Click sounds muted');
           renderList(input.value);
         }
       },
       {
-        label: 'Copy email address (jaijiteshsp@gmail.com)',
-        meta: 'Clipboard',
+        label: 'Copy my email (jaijiteshsp@gmail.com)',
+        meta: 'Email',
         keywords: 'email mail contact copy reach out',
         run: () => {
           closeTopLayer();
@@ -665,56 +665,56 @@ export class PortfolioEngine {
         }
       },
       {
-        label: 'Jump to Vaarta internship',
-        meta: 'Chapter I',
+        label: 'Vaarta internship',
+        meta: 'Experience',
         keywords: 'vaarta internship frontend landing webapp dossier',
         run: () => goTarget('#experience')
       },
       {
-        label: 'Jump to 3D Room in Your Browser',
-        meta: 'Chapter II',
+        label: '3D Room in Your Browser',
+        meta: 'Project',
         keywords: '3d room threejs webgl draco workstation',
         run: () => goTarget('#proj-room3d')
       },
       {
-        label: 'Jump to AutoBot & live PID tuner',
-        meta: 'Chapter III',
+        label: 'AutoBot and PID toy',
+        meta: 'Project',
         keywords: 'autobot robotics esp32 freertos pid tuner firmware 12 layers',
         run: () => goTarget('#proj-autobot')
       },
       {
-        label: 'Jump to WindSim aerodynamics tunnel',
-        meta: 'Chapter IV',
+        label: 'WindSim airfoil tunnel',
+        meta: 'Project',
         keywords: 'windsim cfd airfoil lattice boltzmann d3q19 drag lift',
         run: () => goTarget('#proj-windsim')
       },
       {
-        label: 'Jump to Atlas, Berry & Performance Monitor',
-        meta: 'Chapter V',
+        label: 'Atlas, Berry & Performance Monitor',
+        meta: 'Local tools',
         keywords: 'atlas android kotlin berry python ai performance monitor electron windows speaksafe',
         run: () => goTarget('#systems')
       },
       {
-        label: 'Jump to ImpactX 3.0 Hackathon (FarmAssist AI)',
-        meta: 'Chapter VI',
+        label: 'ImpactX 3.0 Hackathon (FarmAssist AI)',
+        meta: 'Hackathon',
         keywords: 'impactx hackathon third place farmassist raspberry pi',
         run: () => goTarget('#recognition')
       },
       {
-        label: 'Open Personal Archive & 3D Badge',
+        label: 'Personal page & 3D badge',
         meta: 'Page',
         keywords: 'personal archive books music radiohead interstellar steins gate badge',
         run: () => goTarget('personal.html')
       },
       {
-        label: 'Open Contact & Summer 2027 Availability',
+        label: 'Contact & Summer 2027 internships',
         meta: 'Page',
         keywords: 'contact availability internship summer 2027 vit vellore',
         run: () => goTarget('contact.html')
       },
       {
-        label: 'Launch live 3D Room deployment',
-        meta: 'GitHub Pages',
+        label: 'Try live 3D Room',
+        meta: 'Live',
         keywords: 'live demo 3d room berrf35 github pages',
         run: () => {
           closeTopLayer();
@@ -722,8 +722,8 @@ export class PortfolioEngine {
         }
       },
       {
-        label: 'Launch live WindSim deployment',
-        meta: 'GitHub Pages',
+        label: 'Try live WindSim',
+        meta: 'Live',
         keywords: 'live demo windsim cfd github pages',
         run: () => {
           closeTopLayer();
@@ -731,8 +731,8 @@ export class PortfolioEngine {
         }
       },
       {
-        label: 'Launch live SpeakSafe deployment',
-        meta: 'GitHub Pages',
+        label: 'Try live SpeakSafe',
+        meta: 'Live',
         keywords: 'live demo speaksafe speech audio github pages',
         run: () => {
           closeTopLayer();
@@ -740,7 +740,7 @@ export class PortfolioEngine {
         }
       },
       {
-        label: 'Open GitHub profile (@BerrF35)',
+        label: 'GitHub (@BerrF35)',
         meta: 'External',
         keywords: 'github code repositories berrf35',
         run: () => {
@@ -775,7 +775,7 @@ export class PortfolioEngine {
       if (!currentItems.length) {
         const empty = document.createElement('li');
         empty.className = 'cmd-item-btn';
-        empty.textContent = 'No matching commands. Try "xray", "pid", "windsim", or "archive".';
+        empty.textContent = 'Nothing matched. Try "xray", "pid", "windsim", or "personal".';
         list.appendChild(empty);
         return;
       }
@@ -849,7 +849,7 @@ export class PortfolioEngine {
       }
     });
 
-    // Safari fallback for `closedby="any"` light dismiss
+    // Click-outside fallback when closedby="any" isn't supported yet
     if (!('closedBy' in HTMLDialogElement.prototype)) {
       dialog.addEventListener('click', (event) => {
         if (event.target !== dialog) return;
@@ -863,7 +863,6 @@ export class PortfolioEngine {
       });
     }
 
-    // Intercept Escape cancel when browser lacks native top-layer exit animation
     dialog.addEventListener('cancel', (event) => {
       if (!supportsTopLayerExit() && !this.prefersReduced) {
         event.preventDefault();
@@ -872,7 +871,7 @@ export class PortfolioEngine {
     });
   }
 
-  /* --- Global Keyboard Shortcuts (Ctrl+K / Cmd+K, X for X-Ray) --- */
+  /* Global shortcuts: Ctrl+K / Cmd+K and X */
   initGlobalShortcuts() {
     window.addEventListener('keydown', (event) => {
       const mod = event.ctrlKey || event.metaKey;
@@ -897,7 +896,7 @@ export class PortfolioEngine {
     });
   }
 
-  /* --- Choreographed Section Entrances & Optical Shutter Reveals --- */
+  /* Scroll entrances and photo shutter unveils */
   initChoreographedReveals() {
     const targets = Array.from(document.querySelectorAll('[data-reveal], [data-shutter]'));
     if (!targets.length) return;
@@ -936,7 +935,7 @@ export class PortfolioEngine {
     window.addEventListener('hashchange', () => setTimeout(revealIfPast, 120));
   }
 
-  /* --- Rolling Odometer Figures (88.8%, 37 checks) --- */
+  /* Quick roll-up on the 3D Room figures */
   initRollingFigures() {
     const items = Array.from(document.querySelectorAll('[data-roll]'));
     if (!items.length || this.prefersReduced) return;
@@ -985,7 +984,7 @@ export class PortfolioEngine {
     items.forEach((el) => observer.observe(el));
   }
 
-  /* --- Witty Inline Handle Flip (Berry <-> @BerrF35) --- */
+  /* Toggle Berry <-> @BerrF35 in the intro */
   initHandleFlip() {
     const btn = document.getElementById('handleFlipBtn');
     if (!btn) return;
@@ -996,12 +995,12 @@ export class PortfolioEngine {
       btn.textContent = flipped ? '@BerrF35' : 'Berry';
       this.audio.playTick(flipped ? 960 : 720);
       if (flipped) {
-        this.showToast('Same person across GitHub (@BerrF35) and everywhere else.');
+        this.showToast('Same handle on GitHub (@BerrF35) and almost everywhere else.');
       }
     });
   }
 
-  /* --- Steins;Gate Divergence Worldline Easter Egg (`personal.html`) --- */
+  /* Steins;Gate divergence easter egg on personal.html */
   initWorldlineEasterEgg() {
     const btn = document.getElementById('worldlineBtn');
     if (!btn) return;
@@ -1018,7 +1017,7 @@ export class PortfolioEngine {
 
       if (this.prefersReduced) {
         btn.textContent = '1.048596';
-        this.showToast('Steins Gate divergence locked: 1.048596');
+        this.showToast('Divergence locked: 1.048596');
         return;
       }
 
@@ -1028,7 +1027,7 @@ export class PortfolioEngine {
         if (ticks >= 10) {
           clearInterval(scramble);
           btn.textContent = '1.048596';
-          this.showToast('Steins Gate divergence locked: 1.048596');
+          this.showToast('Divergence locked: 1.048596');
           return;
         }
         const n = (0.3 + Math.random() * 0.9).toFixed(6);
@@ -1037,7 +1036,7 @@ export class PortfolioEngine {
     });
   }
 
-  /* --- Toast Notification --- */
+  /* Toast notification */
   showToast(message) {
     let toast = document.getElementById('portfolioToast');
     if (!toast) {
@@ -1069,7 +1068,6 @@ export class PortfolioEngine {
     }
   }
 
-  /* --- Email Copy --- */
   initEmailCopy() {
     document.addEventListener('click', (event) => {
       const trigger = event.target.closest('[data-action="copy-email"]');
@@ -1082,7 +1080,7 @@ export class PortfolioEngine {
     });
   }
 
-  /* --- Honest Contact Mailto Form --- */
+  /* Mailto form helper on contact.html */
   initContactForm() {
     const form = document.getElementById('contactForm');
     if (!form) return;
@@ -1091,7 +1089,7 @@ export class PortfolioEngine {
       event.preventDefault();
       const name = (document.getElementById('name')?.value || '').trim();
       const email = (document.getElementById('email')?.value || '').trim();
-      const subject = (document.getElementById('subject')?.value || 'Portfolio Inquiry').trim();
+      const subject = (document.getElementById('subject')?.value || 'Hello from your site').trim();
       const message = (document.getElementById('message')?.value || '').trim();
 
       const body = `Hi Jaijitesh,\n\n${message}\n\nFrom: ${name} (${email})`;
@@ -1102,14 +1100,14 @@ export class PortfolioEngine {
       }
 
       this.audio.playDetent(740);
-      this.showToast('Draft copied to clipboard. Opening mail client...');
+      this.showToast('Draft copied to clipboard. Opening your mail app...');
       setTimeout(() => {
         window.location.href = mailto;
       }, 320);
     });
   }
 
-  /* --- Prologue Pointer-Reactive 4-Stratum Stack Cutaway --- */
+  /* Hero interactive 4-row sketch */
   initHeroStack() {
     const container = document.getElementById('heroStack');
     const shell = document.getElementById('heroStackShell');
@@ -1126,7 +1124,6 @@ export class PortfolioEngine {
     let isVisible = true;
     let t = 0;
 
-    // Smooth pointer state normalized to [-1, 1]
     const ptr = { tx: 0, ty: 0, x: 0, y: 0, active: false };
 
     if (shell) {
@@ -1213,7 +1210,6 @@ export class PortfolioEngine {
       const h = parseFloat(canvas.dataset.cssHeight) || 192;
       t += dt;
 
-      // Smooth spring-like interpolation toward pointer coordinates
       ptr.x += (ptr.tx - ptr.x) * 0.14;
       ptr.y += (ptr.ty - ptr.y) * 0.14;
 
@@ -1221,7 +1217,6 @@ export class PortfolioEngine {
       ctx.fillStyle = '#283c46';
       ctx.fillRect(0, 0, w, h);
 
-      // Architectural coordinate grid dots
       ctx.fillStyle = 'rgba(247, 249, 250, 0.14)';
       for (let gx = 24; gx < w; gx += 32) {
         for (let gy = 22; gy < h; gy += 32) {
@@ -1230,14 +1225,12 @@ export class PortfolioEngine {
       }
 
       if (activeKey === 'surface') {
-        // Pointer-parallax UI surface + isometric 3D viewport wireframe
         const idle = this.prefersReduced ? 0 : Math.sin(t * 1.3) * 4;
         const shiftX = ptr.x * 16 + idle;
         const shiftY = ptr.y * 9;
         const cx = w * 0.5;
         const cy = h * 0.52;
 
-        // Back landing layout plane (moves opposite for subtle depth)
         ctx.strokeStyle = 'rgba(247, 249, 250, 0.28)';
         ctx.lineWidth = 1.2;
         ctx.strokeRect(cx - 154 - shiftX * 0.35, cy - 52 - shiftY * 0.35, 134, 98);
@@ -1245,7 +1238,6 @@ export class PortfolioEngine {
         ctx.fillRect(cx - 142 - shiftX * 0.35, cy - 38 - shiftY * 0.35, 64, 10);
         ctx.fillRect(cx - 142 - shiftX * 0.35, cy - 20 - shiftY * 0.35, 106, 48);
 
-        // Foreground elevated JAIJITESH.OS window
         const wx = cx - 22 + shiftX;
         const wy = cy - 58 + shiftY;
         ctx.fillStyle = '#1f3038';
@@ -1254,7 +1246,6 @@ export class PortfolioEngine {
         ctx.lineWidth = 1.6;
         ctx.strokeRect(wx, wy, 172, 112);
 
-        // Isometric cube responding subtly to pointer yaw/pitch
         const ix = wx + 86;
         const iy = wy + 58;
         const s = 26;
@@ -1278,7 +1269,6 @@ export class PortfolioEngine {
         ctx.lineTo(ix - s * 0.9, iy - s * 0.45 - pitch * 0.2);
         ctx.stroke();
       } else if (activeKey === 'silicon') {
-        // Tracked chassis + pointer-responsive PID target setpoint
         const cx = w * 0.28;
         const cy = h * 0.52;
         const driveRate = 24 + ptr.x * 46;
@@ -1302,7 +1292,6 @@ export class PortfolioEngine {
           ctx.stroke();
         }
 
-        // Pointer shifts setpoint vertically and adjusts damping subtly
         const gx = w * 0.52;
         const gw = w * 0.41;
         const setY = h * 0.42 + ptr.y * 26;
@@ -1329,7 +1318,6 @@ export class PortfolioEngine {
         }
         ctx.stroke();
       } else if (activeKey === 'physics') {
-        // Pointer-pitched laminar foil right in the hero
         const cx = w * 0.48;
         const cy = h * 0.54;
         const pitchRad = 0.11 + ptr.y * 0.17;
@@ -1369,7 +1357,6 @@ export class PortfolioEngine {
         ctx.stroke();
         ctx.restore();
       } else {
-        // Personal OS: pointer scrubs route marker along Vellore trajectory
         const pts = [
           { x: w * 0.12, y: h * 0.68 },
           { x: w * 0.28, y: h * 0.44 },
@@ -1413,10 +1400,9 @@ export class PortfolioEngine {
         ctx.stroke();
       }
 
-      // Quiet coordinate reticle readout when hovering
       if (ptr.active) {
-        const cx = ((ptr.x + 1) * 0.5 * w);
-        const cy = ((ptr.y + 1) * 0.5 * h);
+        const cx = (ptr.x + 1) * 0.5 * w;
+        const cy = (ptr.y + 1) * 0.5 * h;
         ctx.strokeStyle = 'rgba(88, 194, 207, 0.25)';
         ctx.lineWidth = 1;
         ctx.beginPath();
@@ -1442,7 +1428,7 @@ export class PortfolioEngine {
     if (!this.prefersReduced) requestAnimationFrame(loop);
   }
 
-  /* --- Vaarta Smooth CSS Grid Depth Disclosure --- */
+  /* Vaarta short/more notes toggle */
   initVaartaDepthToggle() {
     const group = document.getElementById('vaartaDepthToggle');
     if (!group) return;
@@ -1467,7 +1453,7 @@ export class PortfolioEngine {
     });
   }
 
-  /* --- AutoBot 12-Layer Firmware Architecture Inspector --- */
+  /* AutoBot 12-layer firmware picker */
   initAutoBotExplorer() {
     const container = document.getElementById('autobotExplorer');
     if (!container) return;
@@ -1517,7 +1503,7 @@ export class PortfolioEngine {
     });
   }
 
-  /* --- AutoBot Interactive Closed-Loop PID Step-Response Visualizer --- */
+  /* AutoBot interactive PID step-response toy */
   initPidTuner() {
     const canvas = document.getElementById('pidCanvas');
     const kpSlider = document.getElementById('kpSlider');
@@ -1551,7 +1537,6 @@ export class PortfolioEngine {
       const w = parseFloat(canvas.dataset.cssWidth) || 380;
       const h = parseFloat(canvas.dataset.cssHeight) || 108;
 
-      // Discrete second-order tracked-drive velocity plant under PID control
       const steps = 140;
       const dt = 0.05;
       const ki = 0.18;
@@ -1585,17 +1570,17 @@ export class PortfolioEngine {
       const finalVal = samples[samples.length - 1];
 
       let statusText = 'Critically damped';
-      let quipText = 'Sweet spot: fast climb, quiet settle, happy FreeRTOS motor task.';
+      let quipText = 'Sweet spot: fast rise, clean settle, happy FreeRTOS motor loop.';
 
       if (tailSwing > 0.16 || overshootPct > 36) {
         statusText = `Oscillating (${Math.round(overshootPct)}% peak)`;
-        quipText = 'Hostel-chair hazard: high Kp with thin Kd makes the tracks ring relentlessly. Safety supervision cuts PWM here.';
+        quipText = 'Hostel-chair hazard: high Kp with thin Kd makes the tracks ring non-stop. Safety supervision cuts PWM here.';
       } else if (overshootPct > 12) {
         statusText = `Underdamped (+${Math.round(overshootPct)}%)`;
-        quipText = 'Snappy turn-in with visible overshoot before settling back onto the heading setpoint.';
+        quipText = 'Bouncy turn-in: overshoots the target a bit before settling back.';
       } else if (finalVal < 0.9 || (kp < 1.3 && kd > 1.5)) {
         statusText = 'Overdamped';
-        quipText = 'Cautious climb: zero overshoot, though tight waypoint corners start to lag.';
+        quipText = 'Slow climb: zero overshoot, though tight corners start to lag.';
       }
 
       if (statusEl) statusEl.textContent = statusText;
@@ -1609,7 +1594,6 @@ export class PortfolioEngine {
       const setY = mapY(1.0);
       const zeroY = mapY(0.0);
 
-      // Baseline & target setpoint
       ctx.strokeStyle = 'rgba(247, 249, 250, 0.12)';
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -1625,7 +1609,6 @@ export class PortfolioEngine {
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Step response curve
       ctx.beginPath();
       samples.forEach((val, idx) => {
         const px = (idx / (steps - 1)) * w;
@@ -1653,7 +1636,7 @@ export class PortfolioEngine {
     );
   }
 
-  /* --- WindSim Drag-to-Pitch Dual-Airfoil Interactive Flow Instrument --- */
+  /* WindSim 2D drag-to-pitch airfoil sketch */
   initWindSimInstrument() {
     const canvas = document.getElementById('windsimLabCanvas');
     const wrap = document.getElementById('windsimCanvasWrap');
@@ -1697,7 +1680,6 @@ export class PortfolioEngine {
       });
     });
 
-    // Direct vertical pointer drag on the tunnel canvas pitches the airfoil smoothly
     if (wrap) {
       let dragging = false;
       let startY = 0;
@@ -1713,7 +1695,6 @@ export class PortfolioEngine {
       wrap.addEventListener('pointermove', (event) => {
         if (!dragging) return;
         const dy = event.clientY - startY;
-        // Dragging nose up (negative dy) or trailing edge down pitches AoA smoothly
         const raw = startAoa - dy * 0.085;
         const clamped = Math.max(-4, Math.min(16, Math.round(raw * 2) / 2));
         if (parseFloat(aoaSlider.value) !== clamped) {
@@ -1862,7 +1843,6 @@ export class PortfolioEngine {
       const chord = Math.min(240, w * 0.34);
       const aoaRad = (aoa * Math.PI) / 180;
 
-      // Reference tunnel centerline
       ctx.strokeStyle = 'rgba(247, 249, 250, 0.08)';
       ctx.lineWidth = 1;
       ctx.setLineDash([4, 6]);
@@ -1910,7 +1890,6 @@ export class PortfolioEngine {
         ctx.lineWidth = isNearCore ? 1.5 : 1.05;
         ctx.stroke();
 
-        // Advected tracer particles along flow lines
         for (let pIdx = 0; pIdx < 3; pIdx++) {
           const px = (phase * 38 + (pIdx * w) / 3 + i * 57) % w;
           const dx = px - cx;
@@ -1937,7 +1916,6 @@ export class PortfolioEngine {
       ctx.translate(cx, cy);
       ctx.rotate(aoaRad);
 
-      // Subtle upper suction / lower compression pressure-differential vectors
       const vecIndices = [6, 11, 16, 22, 28];
       vecIndices.forEach((idx, n) => {
         const pt = upper[idx];
@@ -1951,7 +1929,6 @@ export class PortfolioEngine {
         ctx.stroke();
       });
 
-      // Airfoil body
       ctx.beginPath();
       upper.forEach((pt, idx) => {
         if (idx === 0) ctx.moveTo(pt.x, pt.y);
@@ -1968,7 +1945,6 @@ export class PortfolioEngine {
       ctx.lineWidth = 1.6;
       ctx.stroke();
 
-      // Chord reference axis
       ctx.strokeStyle = 'rgba(88, 194, 207, 0.55)';
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -2002,7 +1978,7 @@ export class PortfolioEngine {
     if (isPlaying) requestAnimationFrame(drawFrame);
   }
 
-  /* --- Atlas Journey Reconstruction Strip + SVG Trajectory Leg Highlight --- */
+  /* Atlas route stage switcher */
   initAtlasStrip() {
     const strip = document.getElementById('atlasStrip');
     const detail = document.getElementById('atlasSegText');
@@ -2043,7 +2019,7 @@ export class PortfolioEngine {
     });
   }
 
-  /* --- Berry Local-First Runtime Pipeline Inspector + Sequential Step Pulse --- */
+  /* Berry task flow switcher */
   initBerryPipeline() {
     const controls = document.getElementById('berryControls');
     const pipeline = document.getElementById('berryPipeline');
@@ -2083,7 +2059,7 @@ export class PortfolioEngine {
     });
   }
 
-  /* --- Performance Monitor Animated Telemetry Mode Inspector --- */
+  /* Performance Monitor live trace toggle */
   initPerfmonDemo() {
     const controls = document.getElementById('perfmonControls');
     const canvas = document.getElementById('perfmonCanvas');
@@ -2134,7 +2110,6 @@ export class PortfolioEngine {
       ctx.fillStyle = '#1f3038';
       ctx.fillRect(0, 0, w, h);
 
-      // Reference horizontal grid lines
       ctx.strokeStyle = 'rgba(247, 249, 250, 0.1)';
       ctx.lineWidth = 1;
       [0.25, 0.5, 0.75].forEach((f) => {
@@ -2144,7 +2119,6 @@ export class PortfolioEngine {
         ctx.stroke();
       });
 
-      // Waveform path
       ctx.beginPath();
       const stepX = w / (base.length - 1);
       base.forEach((val, idx) => {
@@ -2176,7 +2150,7 @@ export class PortfolioEngine {
         if (tempEl) tempEl.textContent = '58\u00B0C';
         if (noteEl) {
           noteEl.textContent =
-            'Illustrative preview: reads Windows WMI and CIM counters directly where exposed by host hardware.';
+            'Sample view: pulls Windows WMI and CIM counters directly whenever the machine exposes them.';
         }
       } else {
         if (cpuEl) cpuEl.textContent = '~42%';
@@ -2184,7 +2158,7 @@ export class PortfolioEngine {
         if (tempEl) tempEl.textContent = 'Estimated';
         if (noteEl) {
           noteEl.textContent =
-            'Honest fallback state: clearly marks restricted or unavailable hardware sensors instead of fabricating precision.';
+            'Fallback mode: explicitly marks locked or missing hardware sensors instead of making up decimals.';
         }
       }
       this.audio.playDetent(nextMode === 'native' ? 700 : 520);

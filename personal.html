@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Archive &middot; Jaijitesh Suryaprakash</title>
-  <meta name="description" content="Personal archive of Jaijitesh Suryaprakash: books, films, music, hardware tinkering, and an interactive Three.js 3D credential.">
+  <title>Personal &ndash; Jaijitesh Suryaprakash</title>
+  <meta name="description" content="Books, films, music, hardware bench notes, and an interactive Three.js 3D badge I keep on my personal page.">
   <meta name="author" content="Jaijitesh Suryaprakash">
   <meta name="theme-color" content="#f7f9fa">
 
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="shortcut icon" href="favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
@@ -18,7 +18,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@300;400;500&family=Stack+Sans+Text:wght@400;500;600&display=swap" rel="stylesheet">
 
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="style.css?v=8.0.0">
+  <link rel="stylesheet" href="style.css?v=9.0.0">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -27,10 +27,10 @@
     <div class="container nav-bar">
       <div class="brand-cluster">
         <a href="index.html" class="brand-mark" aria-label="Jaijitesh Suryaprakash home">
-          <img src="favicon.svg" alt="" width="24" height="24" class="brand-mark-tile">
+          <img src="assets/images/logo.png" alt="" width="28" height="28" class="brand-mark-tile">
           <span>Jaijitesh Suryaprakash</span>
         </a>
-        <span id="chapterCrumb" class="chapter-crumb is-active">&middot; Archive</span>
+        <span id="chapterCrumb" class="chapter-crumb is-active">Personal</span>
       </div>
 
       <button type="button" class="mobile-menu-btn" aria-expanded="false" aria-controls="primaryNav">
@@ -41,20 +41,20 @@
         <nav aria-label="Primary navigation">
           <ul class="nav-list">
             <li><a href="index.html#experience">Experience</a></li>
-            <li><a href="index.html#proj-room3d">Builds</a></li>
+            <li><a href="index.html#proj-room3d">Projects</a></li>
             <li><a href="index.html#recognition">ImpactX</a></li>
-            <li><a href="personal.html" aria-current="page">Archive</a></li>
+            <li><a href="personal.html" aria-current="page">Personal</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </nav>
 
         <div class="nav-utility">
-          <button type="button" class="header-tool-btn" id="xrayToggleBtn" aria-pressed="false" title="Toggle schematic X-Ray mode (press X)">
-            <span>Inspect</span>
+          <button type="button" class="header-tool-btn" id="xrayToggleBtn" aria-pressed="false" title="Toggle X-Ray view (press X)">
+            <span>X-Ray</span>
             <span class="kbd-hint">X</span>
           </button>
-          <button type="button" class="header-tool-btn" id="cmdOpenBtn" title="Open command palette (Ctrl K)">
-            <span>Menu</span>
+          <button type="button" class="header-tool-btn" id="cmdOpenBtn" title="Open quick jump menu (Ctrl K)">
+            <span>Jump</span>
             <span class="kbd-hint">Ctrl K</span>
           </button>
         </div>
@@ -70,14 +70,14 @@
       <div class="container page-intro-grid">
         <div>
           <h1 id="archive-heading" class="hero-title">
-            <span class="line-mask"><span class="line-inner" style="--i: 0">Personal archive</span></span>
+            <span class="line-mask"><span class="line-inner" style="--i: 0">Off the screen</span></span>
           </h1>
           <p class="hero-lead prologue-enter" style="--d: 200ms; margin-top: 1rem;">
-            Reading, cinema, sound, and late-night soldering notes from Jaijitesh Suryaprakash.
+            Books, films, records, and late-night bench notes.
           </p>
         </div>
         <p class="section-summary prologue-enter" style="--d: 280ms">
-          Not another resume. These are the books, films, music, and physical experiments that quietly shape how I think about feedback loops, pacing, and craft.
+          Not another resume page. Just the things I read, watch, listen to, and tinker with outside coursework that end up bleeding into how I build.
         </p>
       </div>
     </section>
@@ -86,7 +86,7 @@
       <div class="container archive-portrait-row">
         <figure class="hero-figure" data-shutter>
           <div class="portrait-frame">
-            <img src="assets/images/profile/portrait_full_body.jpg" alt="Portrait of Jaijitesh Suryaprakash outdoors at VIT Vellore in the evening" width="680" height="850">
+            <img src="assets/images/profile/portrait_full_body.jpg" alt="Photo of me outdoors on the VIT Vellore campus in the evening" width="680" height="850">
           </div>
           <figcaption class="figure-caption">
             <span><strong>VIT Vellore</strong> campus</span>
@@ -95,81 +95,81 @@
         </figure>
 
         <div class="archive-essay" data-reveal>
-          <h2 id="portrait-heading">Beyond the commit log</h2>
+          <h2 id="portrait-heading">Outside the commit log</h2>
           <p>
-            Most of my days in Vellore move between fourth-semester Information Technology coursework, frontend pull requests for Vaarta, and debugging something physical on my desk.
+            Most weeks in Vellore split cleanly between fourth-semester IT classes, frontend pull requests for Vaarta, and whatever physical mess I currently have half-wired on my desk.
           </p>
           <p>
-            Hardware keeps software honest. When an optical encoder skips ticks or a Raspberry Pi camera loses focus under dim light, there is no abstraction layer to blame. That same taste for clarity shows up in the books, films, and records I keep returning to.
+            Hardware has a nice way of keeping you honest. When an optical encoder skips ticks or a Raspberry Pi camera goes blurry in low light, there's no abstraction layer left to blame. I tend to gravitate toward books, films, and music that feel just as direct.
           </p>
           <p class="muted-note">
-            Based between Vellore and Bangalore &middot; Online as Berry (@BerrF35).
+            Split between Vellore and Bangalore. Usually Berry (@BerrF35) online.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Interactive 3D Credential (Adaptive Dark Chapter!) -->
+    <!-- Interactive 3D badge -->
     <section class="band field-dark" id="eventBadgeSection" data-theme="dark" aria-labelledby="badge-heading">
       <div class="container badge-stage-wrap">
         <div class="case-copy" data-reveal>
-          <h2 id="badge-heading" class="section-title">3D credential</h2>
+          <h2 id="badge-heading" class="section-title">3D lanyard badge</h2>
           <p class="section-summary">
-            A spring-damped Three.js lanyard badge kept from an earlier iteration of the site. Grab and sling the card across the frame; rendering pauses automatically as soon as it scrolls off-screen.
+            A spring-damped Three.js badge I kept from an older version of this site because it's still fun to fling around. Grab and drag the card; rendering pauses automatically once you scroll past it.
           </p>
           <p class="figure-caption">
-            <span>Click and drag the lanyard card to test the spring kinematics.</span>
+            <span>Click and drag the card to test the spring physics.</span>
           </p>
           <p class="xray-margin-note">
-            X-Ray note: Uses a real Catmull-Rom tube geometry rebuilt dynamically on every drag step while an IntersectionObserver halts requestAnimationFrame off-screen.
+            X-Ray note: Rebuilds a Catmull-Rom tube curve for the strap on each drag frame, and shuts down requestAnimationFrame whenever it leaves the screen.
           </p>
         </div>
 
         <div data-reveal="stagger" style="--stagger: 1">
           <div class="badge-stage">
-            <canvas id="badgeCanvas" aria-label="Interactive 3D hanging event badge"></canvas>
+            <canvas id="badgeCanvas" aria-label="Interactive 3D hanging lanyard badge"></canvas>
           </div>
           <div class="badge-caption">
-            <span>Three.js &middot; GLTF mesh &middot; Catmull-Rom lanyard curve</span>
+            <span>Three.js, GLTF mesh, Catmull-Rom strap curve</span>
             <span>Pauses automatically off-screen</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Reading & Visual / Audio Influences -->
+    <!-- Books, film, and music -->
     <section class="band" data-theme="light" aria-labelledby="influences-heading">
       <div class="container">
         <div class="section-head" data-reveal>
-          <h2 id="influences-heading" class="section-title">Books, film &amp; sound</h2>
+          <h2 id="influences-heading" class="section-title">Books, film &amp; music</h2>
           <p class="section-summary">
-            Foundational texts on control and computation beside stories and records that teach pacing and restraint.
+            Old computing and control-theory books next to stories and albums I keep going back to.
           </p>
         </div>
 
         <div class="influences-split">
           <div>
-            <h3 class="section-title" style="font-size: var(--step-lead); margin-bottom: 1.5rem;">Reading shelf</h3>
+            <h3 class="section-title" style="font-size: var(--step-lead); margin-bottom: 1.5rem;">On my shelf</h3>
             <ul class="reading-ledger">
               <li class="reading-entry" data-reveal="stagger" style="--stagger: 0">
                 <span class="reading-title">Cybernetics: Control and Communication</span>
                 <span class="reading-author">Norbert Wiener</span>
                 <p class="reading-why">
-                  The original framing of feedback loops, error correction, and communication across biological and mechanical systems.
+                  The original way of thinking about feedback loops, error correction, and signals across both living things and machines.
                 </p>
               </li>
               <li class="reading-entry" data-reveal="stagger" style="--stagger: 1">
                 <span class="reading-title">Feynman Lectures on Computation</span>
                 <span class="reading-author">Richard P. Feynman</span>
                 <p class="reading-why">
-                  A lucid physical view of computation from logic gates down to energy dissipation and reversible states.
+                  Explains computation as something physical, all the way from logic gates down to heat and reversible states.
                 </p>
               </li>
               <li class="reading-entry" data-reveal="stagger" style="--stagger: 2">
                 <span class="reading-title">Norwegian Wood</span>
                 <span class="reading-author">Haruki Murakami</span>
                 <p class="reading-why">
-                  Quiet pacing, memory, and emotional honesty without melodrama. A reminder that stillness carries weight.
+                  Unrushed pacing, memory, and honesty without trying too hard to be dramatic.
                 </p>
               </li>
             </ul>
@@ -178,23 +178,23 @@
           <div class="media-wall">
             <figure class="media-piece" data-reveal="stagger" style="--stagger: 0">
               <div class="media-square" data-shutter>
-                <img src="assets/images/personal/interstellar.jpg" alt="Interstellar original soundtrack artwork" width="500" height="500" loading="lazy">
+                <img src="assets/images/personal/interstellar.jpg" alt="Interstellar original soundtrack cover" width="500" height="500" loading="lazy">
               </div>
               <figcaption>
                 <div class="media-piece-title">Interstellar</div>
-                <div class="media-piece-note">Relativistic physics, human scale, and Hans Zimmer's organ score.</div>
+                <div class="media-piece-note">Relativity, sheer scale, and Hans Zimmer's pipe organ score.</div>
               </figcaption>
             </figure>
 
             <figure class="media-piece" data-reveal="stagger" style="--stagger: 1">
               <div class="media-square" data-shutter>
-                <img src="assets/images/personal/steinsgate.jpg" alt="Steins;Gate cover artwork" width="500" height="500" loading="lazy">
+                <img src="assets/images/personal/steinsgate.jpg" alt="Steins;Gate cover art" width="500" height="500" loading="lazy">
               </div>
               <figcaption>
                 <div class="media-piece-title">
-                  Steins;Gate &middot; <button type="button" id="worldlineBtn" class="worldline-btn" title="Check divergence">Worldline</button>
+                  Steins;Gate (<button type="button" id="worldlineBtn" class="worldline-btn" title="Check divergence">Worldline</button>)
                 </div>
-                <div class="media-piece-note">Causality, branching state transitions, and deterministic worldlines.</div>
+                <div class="media-piece-note">Causality, branching state machines, and stubborn worldlines.</div>
               </figcaption>
             </figure>
 
@@ -204,7 +204,7 @@
               </div>
               <figcaption>
                 <div class="media-piece-title">Radiohead</div>
-                <div class="media-piece-note">Electronic texture, unusual arrangement, and late-night focus.</div>
+                <div class="media-piece-note">Electronic textures, weird arrangements, and my default late-night playlist.</div>
               </figcaption>
             </figure>
 
@@ -214,7 +214,7 @@
               </div>
               <figcaption>
                 <div class="media-piece-title">Clair Obscur: Expedition 33</div>
-                <div class="media-piece-note">Painterly art direction and deliberate interactive pacing.</div>
+                <div class="media-piece-note">Painted look, great music, and turn-based pacing that actually respects your time.</div>
               </figcaption>
             </figure>
           </div>
@@ -222,26 +222,26 @@
       </div>
     </section>
 
-    <!-- Hardware Tinkering -->
+    <!-- Bench tinkering -->
     <section class="band band-surface" data-theme="light" aria-labelledby="tinkering-heading">
       <div class="container tinkering-split">
         <div class="case-copy" data-reveal>
-          <h2 id="tinkering-heading" class="section-title">Mechanical tinkering</h2>
+          <h2 id="tinkering-heading" class="section-title">Bench tinkering</h2>
           <p class="case-prose">
-            Hardware prototyping sits alongside reading and music as a personal outlet: soldering ESP32 perfboards, sketching feedback loops on dot-grid paper, wiring sensors, and debugging why real physical systems rarely match a textbook curve on the first try.
+            Soldering ESP32 perfboards, sketching feedback loops on dot-grid paper, wiring sensors, and figuring out why physical builds almost never match the textbook curve on the first try.
           </p>
           <div class="hero-actions">
-            <a href="index.html#proj-autobot" class="text-link">See AutoBot build</a>
-            <a href="contact.html" class="text-link">Get in touch</a>
+            <a href="index.html#proj-autobot" class="text-link">See AutoBot</a>
+            <a href="contact.html" class="text-link">Say hi</a>
           </div>
         </div>
 
         <figure class="hero-figure" data-shutter>
           <div class="media-frame">
-            <img src="assets/images/personal/bench-tinkering.jpg" alt="Overhead late-evening photograph of a dark cutting mat with soldering iron, wired ESP32 perfboard, digital caliper, and open notebook with hand-drawn feedback diagrams" width="1152" height="864" loading="lazy">
+            <img src="assets/images/personal/bench-tinkering.jpg" alt="Overhead photo of a dark cutting mat with a soldering iron, wired ESP32 perfboard, digital caliper, and notebook with hand-drawn feedback diagrams" width="1152" height="864" loading="lazy">
           </div>
           <figcaption class="figure-caption">
-            <span><strong>Evening bench</strong> &middot; Soldering, ESP32 perfboards, and notebook diagrams</span>
+            <span><strong>Evening bench:</strong> soldering, ESP32 perfboards, and notebook sketches</span>
           </figcaption>
         </figure>
       </div>
@@ -250,10 +250,10 @@
 
   <footer class="site-footer">
     <div class="container footer-line">
-      <span>Jaijitesh Suryaprakash &middot; VIT Vellore</span>
+      <span>Jaijitesh Suryaprakash, VIT Vellore</span>
       <ul class="footer-nav">
-        <li><a href="index.html#proj-room3d">Builds</a></li>
-        <li><a href="personal.html">Archive</a></li>
+        <li><a href="index.html#proj-room3d">Projects</a></li>
+        <li><a href="personal.html">Personal</a></li>
         <li><a href="contact.html">Contact</a></li>
         <li><a href="https://github.com/BerrF35" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/jaijitesh/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
@@ -262,28 +262,28 @@
     </div>
   </footer>
 
-  <dialog id="cmdDialog" class="cmd-dialog" closedby="any" aria-label="Command palette">
+  <dialog id="cmdDialog" class="cmd-dialog" closedby="any" aria-label="Quick jump menu">
     <div class="cmd-head">
-      <input type="search" id="cmdInput" class="cmd-input" placeholder="Jump to a build, X-Ray, or command..." autocomplete="off">
+      <input type="search" id="cmdInput" class="cmd-input" placeholder="Jump to a project, toggle X-Ray, or run an action..." autocomplete="off">
       <button type="button" id="cmdCloseBtn" class="cmd-close">Esc</button>
     </div>
-    <ul id="cmdList" class="cmd-list" role="listbox" aria-label="Available commands"></ul>
+    <ul id="cmdList" class="cmd-list" role="listbox" aria-label="Available actions"></ul>
     <div class="cmd-foot">
-      <span>Arrows to move &middot; Enter to run</span>
-      <span id="cmdSoundStatus">Tactile clicks: Off</span>
+      <span>Arrow keys to move, Enter to pick</span>
+      <span id="cmdSoundStatus">Click sounds: Off</span>
     </div>
   </dialog>
 
   <div id="xrayHud" class="xray-hud" role="status" aria-live="polite">
-    <span id="xrayStats">1440 x 900 &middot; 0 KB framework</span>
+    <span id="xrayStats">1440 x 900, 0 KB framework</span>
     <button type="button" id="xrayExitBtn">Exit X-Ray (X)</button>
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js" defer></script>
-  <script type="module" src="js/portfolioEngine.js?v=8.0.0"></script>
+  <script type="module" src="js/portfolioEngine.js?v=9.0.0"></script>
   <script type="module">
-    import { EventBadge3D } from './js/eventBadge3D.js?v=8.0.0';
+    import { EventBadge3D } from './js/eventBadge3D.js?v=9.0.0';
 
     const bootBadge = () => {
       if (typeof THREE !== 'undefined' && typeof THREE.GLTFLoader !== 'undefined') {
